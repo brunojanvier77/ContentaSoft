@@ -65,19 +65,22 @@ Output: `<name>_enhanced.mp4` (plus a compare video with `--compare`) in the out
 aivideoenhancer extract-frames <file-or-folder> -o <dir> [--preset storyboard|thumbnails|social|scenes|custom] [--count N] [--timestamps 2,5,10] [--upscale off|enhance|x2|x3|x4] [--format png|jpg|webp] [--quality 90] [--sharpest]
 ```
 
-Frames always go into `<dir>\<name>_frames\` (one subfolder per video).
+Frames always go into `<dir>\<name>_frames\` (one subfolder per video), numbered by the position asked for. A position that writes no still (for example `--timestamps` past the end of the video track when the audio runs longer) is never silent: a `Warning:` line on stderr, `warnings[]` and a per-video `missed` count in `--json` (plus `framesWritten` / `framesMissed` in the result), and exit 4; the other frames are still written. Check `framesMissed` is 0.
 
 ## remix
 
 ```bash
 aivideoenhancer remix suggest <file>... [--folder <dir>] [--duration 30] [--clips N] [--share duration|equal|score] [--order recorded|listed|best] [--min-clip 3] [--max-clip 6] [--threshold 10] [--audio-weight 0.4] [--json]
-aivideoenhancer remix render <file>... --clips "1-4,8-11" -o <reel.mp4> [--aspect original|9:16|1:1|16:9] [--music <file>] [--music-volume 30] [--duck] [--mute] [--max-duration 30]
+aivideoenhancer remix render <file>... --clips "1-4,8-11" -o <reel.mp4> [--aspect original|9:16|1:1|16:9|2:3] [--intro-image <file> [--intro-seconds 0.5]] [--music <file>] [--music-volume 30] [--duck] [--mute] [--max-duration 30]
 ```
 
 Several files (or `--folder <dir>`) make one reel from the best moments across all of them; sources
 of different size, frame rate or audio are normalised to one profile. With several inputs each
 `--clips` range carries the input index: `--clips "0:12-16,1:40-44.5"`. `remix suggest` prints a
 ready-to-run `remix render` command. `remix render` writes one H.264 MP4.
+
+- `--aspect 2:3` is an upright centre crop (`--width 1080` gives 1080x1620).
+- `--intro-image <file>` opens the reel on a still picture (png/jpg/webp), cover-filled and centre-cropped to the output frame, shown for `--intro-seconds` (default 0.5) before the clips. Silent with `--mute`. The still counts toward `--max-duration`. Use it when a store wants the cover picture as the first frame of a preview video.
 
 ## Examples
 

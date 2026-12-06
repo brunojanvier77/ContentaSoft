@@ -2,7 +2,7 @@
 
 `aivideoenhancer` is the command line of AI Video Enhancer Studio. It is installed with the desktop app, in `%LOCALAPPDATA%\Programs\AIVideoEnhancerStudio\`, and the installer adds that folder to your user `PATH`.
 
-Generated from `aivideoenhancer catalog`, version 2026.7.30. The same reference is on the website: [www.contenta-software.com/aivideoenhancer/docs/cli.html](https://www.contenta-software.com/aivideoenhancer/docs/cli.html).
+Generated from `aivideoenhancer catalog`, version 2026.7.31. The same reference is on the website: [www.contenta-software.com/aivideoenhancer/docs/cli.html](https://www.contenta-software.com/aivideoenhancer/docs/cli.html).
 
 ```powershell
 aivideoenhancer <command> [arguments] [options]
@@ -231,7 +231,7 @@ aivideoenhancer extract-frames <input> --output <output> [options]
 | `--output` | string, required | Output root directory (per-video subfolders created). |
 | `--preset` | string | Sampling preset: storyboard\|thumbnails\|social\|scenes\|custom (scenes = one frame per detected scene change). |
 | `--count` | integer | Evenly spaced frame count (implies custom even strategy); with --preset scenes it caps the top-N scenes by score. |
-| `--timestamps` | string | Comma-separated seek positions in seconds (the same positions for every video). |
+| `--timestamps` | string | Comma-separated seek positions in seconds (the same positions for every video); a position that writes no frame (e.g. past the end of the video track) is a warning, a missed count in --json and exit 4. |
 | `--upscale` | string | Upscale: off\|enhance\|x2\|x3\|x4 (default: off). |
 | `--auto-upscale-below` | integer | If \>0 and --upscale off, use x2 when height is below this (0=off). |
 | `--format` | enum | Still format: png (lossless, default), jpg or webp. |
@@ -323,7 +323,9 @@ aivideoenhancer remix render <input>... --output <output> [options]
 | `--max-duration` | number | Cap total output length (seconds). |
 | `--mute` | boolean | Drop audio. |
 | `--width` | integer | Scale output to this width (height auto, even). |
-| `--aspect` | enum | Center-crop to an aspect ratio: original, 9:16 (vertical Shorts/Reels), 1:1 (square) or 16:9 (wide). |
+| `--aspect` | enum | Center-crop to an aspect ratio: original, 9:16 (vertical Shorts/Reels), 1:1 (square), 16:9 (wide) or 2:3 (upright, e.g. --width 1080 gives 1080x1620). |
+| `--intro-image` | string | Open the reel on this still picture (png/jpg/webp), scaled and center-cropped to fill the frame, for --intro-seconds before the clips; silent with --mute. The picture counts toward --max-duration. |
+| `--intro-seconds` | number | With --intro-image: how long the still is shown (seconds). |
 | `--music` | string | Background music audio file (mp3/wav/m4a/flac); looped to cover the reel, 2s fade-out at the end. |
 | `--music-volume` | integer | Music volume 0-100 (default 30). |
 | `--duck` | boolean | Duck the music under the original audio (sidechain compression); needs source audio, ignored with --mute. |
