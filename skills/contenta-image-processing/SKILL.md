@@ -57,6 +57,15 @@ contenta register <email> <key>
 - `--pdf-page N` (0-based) converts only that page of a multi-page PDF or TIFF; without it every page converts
 - `--profile file.json` loads settings saved by `profile save`
 
+## Title lettering (covers, posters)
+
+A large title with outline and soft shadow, auto-fitted inside a safe margin (Contenta Converter 9.3+). `--title-text "Air Racer"` (`
+` breaks the line) with `--title-font` (family or .ttf/.otf; default Impact / Arial Black), `--title-size` (widest line, percent of the picture width, default 60), `--title-position top|center|bottom` (default top), `--title-margin` (percent of the height, default 6), `--title-color`, `--title-outline-color`, `--title-outline-width` (percent of the font size, default 7), `--title-shadow` 0-100 (default 60), `--title-break` (two or more words on two lines). Not `--title`: that is the metadata title. In a job file an output takes `"title": { "text": "Air Racer", "position": "top", "size": 50, "lineBreak": false }` (only `text` is required; it may sit in `defaults`).
+
+```bash
+contenta convert cover.png --title-text "Air Racer" --title-position top --title-size 50 -o ./out
+```
+
 ## Multi-page PDF and TIFF
 
 A multi-page PDF or TIFF converts every page. To JPG, PNG, WebP and the like you get one file per page (`scan_page001.jpg`, `scan_page002.jpg`, ...); to PDF or TIFF you get one multi-page file. `--pdf-page N` picks one page (0-based). One conversion writes at most 2000 pages (a longer document is refused and nothing is written; use `--pdf-page`). With `--json` the result lists `outputs` and `pages`; in a `batch` summary `inputs` counts the files given and `total` the outputs written.
