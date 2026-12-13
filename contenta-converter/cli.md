@@ -2,7 +2,7 @@
 
 `contenta` is the command line of Contenta Converter. It is installed with the desktop app, in `%LOCALAPPDATA%\Programs\ContentaConverter\`, and the installer adds that folder to your user `PATH`.
 
-Generated from `contenta catalog`, version 9.2.2. The same reference is on the website: [www.contenta-converter.com/docs/cli.html](https://www.contenta-converter.com/docs/cli.html).
+Generated from `contenta catalog`, version 9.3.0. The same reference is on the website: [www.contenta-converter.com/docs/cli.html](https://www.contenta-converter.com/docs/cli.html).
 
 ```powershell
 contenta <command> [arguments] [options]
@@ -208,6 +208,16 @@ contenta batch <input-dir> [options]
 | `--raw-exposure-mode` | string | How the RAW exposure is applied: shift (the default when the exposure is given: like the camera's exposure, on the RAW data before development) or gain (a brightness multiplier after development, how profiles saved by earlier versions apply it). |
 | `--raw-protect-highlights` | boolean | With a positive RAW exposure in shift mode: brighten without blowing out the highlights. |
 | `--raw-auto-bright` | string | RAW automatic brightening: auto (default: on for camera-maker RAW files such as NEF, CR2, ARW and for most DNG files; off for DNG files that carry their own rendering (a tone curve, a gain map or a baseline exposure of +0.5 EV or more) and while an exposure shift is applied, which it would otherwise cancel), on, off. auto:T or on:T also sets the share of pixels allowed to reach white, 0.0001 to 0.5 (default 0.01; higher = brighter), e.g. on:0.02; under an exposure shift only on:T keeps it. |
+| `--title-text` | string | Put a large title on the picture (covers, posters): outline + soft shadow, auto-fitted inside a safe margin. Use \\n for a line break. Not --title (that is the metadata title). |
+| `--title-font` | string | Title font: an installed family name or a .ttf/.otf file (default: a bold display face, Impact / Arial Black). |
+| `--title-size` | integer | Width of the title's widest line, percent of the picture width, 1-100 (default 60); it is shrunk when it would leave the safe margin. |
+| `--title-position` | string | Title anchor: top (default), center or bottom. |
+| `--title-margin` | integer | Gap between the picture edge and the title, percent of the picture height, 0-40 (default 6). |
+| `--title-color` | string | Title fill colour, #RRGGBB or a name (default white). |
+| `--title-outline-color` | string | Title outline colour (default dark navy #0B1220). |
+| `--title-outline-width` | integer | Title outline width, percent of the font size, 0-30 (default 7; 0 = none). |
+| `--title-shadow` | integer | Title soft shadow strength, 0-100 (default 60; 0 = none). |
+| `--title-break` | boolean | Break a title of two or more words into two lines. |
 
 Output options: `--json`, `--plain`, `--quiet`, `--verbose`, `--progress`.
 
@@ -317,6 +327,16 @@ contenta convert <input> [options]
 | `--raw-exposure-mode` | string | How the RAW exposure is applied: shift (the default when the exposure is given: like the camera's exposure, on the RAW data before development) or gain (a brightness multiplier after development, how profiles saved by earlier versions apply it). |
 | `--raw-protect-highlights` | boolean | With a positive RAW exposure in shift mode: brighten without blowing out the highlights. |
 | `--raw-auto-bright` | string | RAW automatic brightening: auto (default: on for camera-maker RAW files such as NEF, CR2, ARW and for most DNG files; off for DNG files that carry their own rendering (a tone curve, a gain map or a baseline exposure of +0.5 EV or more) and while an exposure shift is applied, which it would otherwise cancel), on, off. auto:T or on:T also sets the share of pixels allowed to reach white, 0.0001 to 0.5 (default 0.01; higher = brighter), e.g. on:0.02; under an exposure shift only on:T keeps it. |
+| `--title-text` | string | Put a large title on the picture (covers, posters): outline + soft shadow, auto-fitted inside a safe margin. Use \\n for a line break. Not --title (that is the metadata title). |
+| `--title-font` | string | Title font: an installed family name or a .ttf/.otf file (default: a bold display face, Impact / Arial Black). |
+| `--title-size` | integer | Width of the title's widest line, percent of the picture width, 1-100 (default 60); it is shrunk when it would leave the safe margin. |
+| `--title-position` | string | Title anchor: top (default), center or bottom. |
+| `--title-margin` | integer | Gap between the picture edge and the title, percent of the picture height, 0-40 (default 6). |
+| `--title-color` | string | Title fill colour, #RRGGBB or a name (default white). |
+| `--title-outline-color` | string | Title outline colour (default dark navy #0B1220). |
+| `--title-outline-width` | integer | Title outline width, percent of the font size, 0-30 (default 7; 0 = none). |
+| `--title-shadow` | integer | Title soft shadow strength, 0-100 (default 60; 0 = none). |
+| `--title-break` | boolean | Break a title of two or more words into two lines. |
 
 Output options: `--json`, `--plain`, `--quiet`, `--verbose`, `--progress`.
 
@@ -652,4 +672,4 @@ Effect names for `--effects` and the MCP `effects` parameter, as `contenta effec
 | `premultiply` | Transforms | Premultiply RGB by alpha (in-process, alias: unpremultiply) | mode: premultiply\|unpremultiply (default premultiply) |
 | `flip` | Transforms | Flip (in-process) | direction: horizontal\|vertical (default horizontal) |
 | `rotate` | Transforms | Rotate (in-process) | angle: 0 to 360 (default 90) |
-| `watermark` | Transforms | Text/image watermark (in-process) | text, placement 0-8, transparency 0-100, font |
+| `watermark` | Transforms | Text/image watermark, or title lettering with title=true (in-process) | text, placement 0-8, transparency 0-100, font, title, scale, title_margin, title_outline_width, title_shadow, title_break |

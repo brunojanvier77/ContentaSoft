@@ -2,7 +2,7 @@
 
 `cadconvert` is the command line of 3D CAD Converter. It is installed with the desktop app, in `%LOCALAPPDATA%\Programs\CadConverter\`, and the installer adds that folder to your user `PATH`.
 
-Generated from `cadconvert catalog`, version 1.2.1. The same reference is on the website: [www.contenta-software.com/3dcadconverter/docs/cli.html](https://www.contenta-software.com/3dcadconverter/docs/cli.html).
+Generated from `cadconvert catalog`, version 1.2.2. The same reference is on the website: [www.contenta-software.com/3dcadconverter/docs/cli.html](https://www.contenta-software.com/3dcadconverter/docs/cli.html).
 
 ```powershell
 cadconvert <command> [arguments] [options]
@@ -21,7 +21,7 @@ Every command has `--help`. Older spellings of some commands and options still w
 | [`cadconvert bake-pbr <file> --out <out>`](#cadconvert-bake-pbr) | Synthesize seamless PBR maps (albedo, normal, ORM) and optional standalone KTX2 from one texture. |
 | [`cadconvert batch <input>`](#cadconvert-batch) | Batch convert a folder of 3D files. |
 | [`cadconvert catalog`](#cadconvert-catalog) | Print every CLI command and MCP tool as JSON (for AI agents, docs and the website). |
-| [`cadconvert convert <input>`](#cadconvert-convert) | Convert a single 3D file. |
+| [`cadconvert convert <input>`](#cadconvert-convert) | Convert a 3D file, or several in one run (cadconvert convert a.step b.step c.step -f glb): one run for many files is much faster than one run per file. For a whole folder use batch. |
 | [`cadconvert formats`](#cadconvert-formats) | List all supported 3D formats. |
 | [`cadconvert info <file>`](#cadconvert-info) | Display information about a 3D file. |
 | [`cadconvert register <email> <key>`](#cadconvert-register) | Register your license. |
@@ -252,7 +252,7 @@ cadconvert catalog
 
 ### cadconvert convert
 
-Convert a single 3D file.
+Convert a 3D file, or several in one run (cadconvert convert a.step b.step c.step -f glb): one run for many files is much faster than one run per file. For a whole folder use batch.
 
 ```
 cadconvert convert <input> [options]
@@ -260,11 +260,12 @@ cadconvert convert <input> [options]
 
 | Argument | Description |
 |---|---|
-| `<input>` | Input 3D file. |
+| `<input>` | Input 3D file. Several files may follow (then -f is needed and -o is a folder). |
 
 | Option | Type | Description |
 |---|---|---|
 | `--format` | string | Target format (stl, obj, step, iges, etc.) |
+| `--workers` | integer | Several inputs: files converted side by side (default: the number of processors). |
 | `--output` | string | Output file or folder. Default: next to the input, with the -f format's extension. |
 | `--quality` | string | Mesh quality for STEP/IGES/BREP sources: a preset (draft, standard, fine, ultrafine) or a linear deflection in mm (0.1 = standard; lower = finer). Default: standard. |
 | `--angular` | string | Angular deflection in radians (0.5 = about 29 degrees; lower = smoother curves). Default: the preset's value (0.5 for standard and for a numeric --quality). |
