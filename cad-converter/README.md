@@ -287,4 +287,4 @@ Exit 2 also covers a badly shaped license key, a `-f` that contradicts the outpu
 
 ## MCP server
 
-`cadconvert serve` starts an MCP server with 5 tools: `convert_cad`, `get_file_info`, `detect_format`, `list_formats`, `get_license_status`, each with a title and read-only, destructive and network hints. See the [MCP reference](mcp-server.md).
+`cadconvert serve` starts an MCP server with 13 tools: `convert_cad`, `batch_convert_cad`, `get_file_info`, `detect_format`, `list_formats`, `get_bom`, `render_model`, `bake_ao`, `bake_environment`, `bake_impostor`, `bake_pbr`, `get_license_status` and `register_license`, each with a title and read-only, destructive and network hints. See the [MCP reference](mcp-server.md).
