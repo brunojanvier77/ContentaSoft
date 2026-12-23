@@ -6,6 +6,8 @@ Convert, resize, watermark and tag thousands of photos from the command line on 
 
 Documented version: **9.0.41**.
 
+Before a large conversion, try the [report archive checks](archive-tests.md) or [image batch tests](image-batch-tests.md).
+
 ## What it does
 
 - **Reads 102 file extensions, writes 28.** Input includes JPG, PNG, WebP, HEIC/HEIF, AVIF, JPEG XL, TIFF, PSD/PSB, PDF, SVG, EPS, DjVu, JPEG 2000 and 30 camera RAW extensions (CR2, CR3, NEF, ARW, RAF, DNG, ORF, RW2 and more). Run `contenta formats` for the full list.
