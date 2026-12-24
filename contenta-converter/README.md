@@ -261,4 +261,4 @@ A bad option value is a usage error with exit code 2 and one sentence that names
 
 ## MCP server
 
-`contenta serve` starts an MCP server with 13 tools, each with a title and read-only, destructive and network hints. See the [MCP reference](mcp-server.md).
+`contenta serve` starts an MCP server with 16 tools, each with a title and read-only, destructive and network hints. See the [MCP reference](mcp-server.md).
