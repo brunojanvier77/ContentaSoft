@@ -4,10 +4,10 @@ Connect the ContentaSoft MCP servers to your AI client. Each product's CLI has a
 
 | Server | Command | Tools | Reference |
 |--------|---------|-------|-----------|
-| Contenta Converter | `contenta serve` | 10 image tools | [Docs](../contenta-converter/mcp-server.md) |
-| VideoRecompress Studio | `videorecompress serve` | 5 video compression tools | [Docs](../videorecompress/mcp-server.md) |
-| AI Video Enhancer Studio | `aivideoenhancer serve` | 4 video enhancement tools | [Docs](../ai-video-enhancer/mcp-server.md) |
-| 3D CAD Converter | `cadconvert serve` | 4 3D tools | [Docs](../cad-converter/mcp-server.md) |
+| Contenta Converter | `contenta serve` | 16 image tools | [Docs](../contenta-converter/mcp-server.md) |
+| VideoRecompress Studio | `videorecompress serve` | 8 video compression tools | [Docs](../videorecompress/mcp-server.md) |
+| AI Video Enhancer Studio | `aivideoenhancer serve` | 7 video enhancement tools | [Docs](../ai-video-enhancer/mcp-server.md) |
+| 3D CAD Converter | `cadconvert serve` | 13 3D tools | [Docs](../cad-converter/mcp-server.md) |
 
 ## Before you start
 
