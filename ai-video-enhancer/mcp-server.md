@@ -1,8 +1,8 @@
 # AI Video Enhancer Studio: MCP server
 
-`aivideoenhancer serve` exposes 7 tools over the [Model Context Protocol](https://modelcontextprotocol.io/), so an AI agent (Claude Code, Claude Desktop, Cursor, Windsurf, Codex and others) can work on files on your PC.
+`aivideoenhancer serve` exposes 8 tools over the [Model Context Protocol](https://modelcontextprotocol.io/), so an AI agent (Claude Code, Claude Desktop, Cursor, Windsurf, Codex and others) can work on files on your PC.
 
-Generated from `aivideoenhancer catalog`, version 2026.7.36. The same reference is on the website: [www.contenta-software.com/aivideoenhancer/docs/cli.html](https://www.contenta-software.com/aivideoenhancer/docs/cli.html). The command line is documented in [cli.md](cli.md).
+Generated from `aivideoenhancer catalog`, version 2026.7.38. The same reference is on the website: [www.contenta-software.com/aivideoenhancer/docs/cli.html](https://www.contenta-software.com/aivideoenhancer/docs/cli.html). The command line is documented in [cli.md](cli.md).
 
 ## Setup
 
@@ -33,7 +33,7 @@ Pass absolute paths to every tool.
 | Protocol versions | `2025-11-25`, `2025-06-18`, `2025-03-26`, `2024-11-05`. The server answers with the version the client asks for; for any other version it answers `2025-11-25` |
 | Capabilities | `tools` only (no resources or prompts) |
 | Server name | `ai-video-enhancer` |
-| Server version | `2026.7.36` |
+| Server version | `2026.7.38` |
 
 All four ContentaSoft servers run on the same host, which behaves like this:
 
@@ -55,6 +55,7 @@ All four ContentaSoft servers run on the same host, which behaves like this:
 | [`list_formats`](#list_formats) | List formats | yes | no | yes | no |
 | [`list_presets`](#list_presets) | List presets | yes | no | yes | no |
 | [`register_license`](#register_license) | Register a license key | no | no | yes | yes |
+| [`rescue_old_tape`](#rescue_old_tape) | Rescue an old tape | no | no | no | no |
 
 Destructive: the tool can replace a file that already exists. Network: the tool uses the internet.
 
@@ -107,7 +108,7 @@ Destructive: the tool can replace a file that already exists. Network: the tool 
 
 ### get_license_status
 
-**Get license and trial status.** Get the license and trial state before enhancing: registered or trial, free full exports left (freeFilesRemaining), and what exports become after the free ones (afterFreeFiles: watermark_720p = a watermark and output capped at 1280x720; 10-second clips are never branded). nextOutput says what the next full export will be: clean or watermark_720p. On a trial, buyUrl is the buy page and listPriceUsd the lifetime licence price in US dollars (a sale on the buy page can be lower); both are null when registered.
+**Get license and trial status.** Get the license and trial state before enhancing: registered or trial, free full exports left (freeFilesRemaining), and what exports become after the free ones (afterFreeFiles: watermark_720p = a watermark and output capped at 1280x720; 10-second clips are never branded). nextOutput says what the next full export will be: clean or watermark_720p. On a trial, buyUrl is the buy page and listPriceUsd the lifetime licence price in US dollars (a sale on the buy page can be lower); both are null when registered. After buying, call register_license with the purchase email and licence key so the next full export is clean.
 
 No parameters.
 
@@ -140,3 +141,12 @@ No parameters.
 |---|---|---|---|
 | `email` | string | yes | The email address the license was bought with. |
 | `key` | string | yes | The license key from the purchase email, with or without its dashes. |
+
+### rescue_old_tape
+
+**Rescue an old tape.** Restore a video captured from a VHS, Video8, Hi8 or MiniDV tape and show a free 10-second before/after first (deinterlace to full motion, colour noise and hum removal, square-pixel 4:3; CPU only, any PC). It writes a restored 10-second clip (clipPath) and a before/after video (comparePaths); it does not use a free export. For the whole tape, call enhance_video with preset tape_restoration and no clip.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `input_path` | string | yes | Absolute path to the captured tape video. |
+| `output_dir` | string | no | Folder for the clip and the before/after video (default: same folder as the input). |

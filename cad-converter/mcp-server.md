@@ -1,8 +1,8 @@
 # 3D CAD Converter: MCP server
 
-`cadconvert serve` exposes 13 tools over the [Model Context Protocol](https://modelcontextprotocol.io/), so an AI agent (Claude Code, Claude Desktop, Cursor, Windsurf, Codex and others) can work on files on your PC.
+`cadconvert serve` exposes 14 tools over the [Model Context Protocol](https://modelcontextprotocol.io/), so an AI agent (Claude Code, Claude Desktop, Cursor, Windsurf, Codex and others) can work on files on your PC.
 
-Generated from `cadconvert catalog`, version 1.2.5. The same reference is on the website: [www.contenta-software.com/3dcadconverter/docs/cli.html](https://www.contenta-software.com/3dcadconverter/docs/cli.html). The command line is documented in [cli.md](cli.md).
+Generated from `cadconvert catalog`, version 1.2.6. The same reference is on the website: [www.contenta-software.com/3dcadconverter/docs/cli.html](https://www.contenta-software.com/3dcadconverter/docs/cli.html). The command line is documented in [cli.md](cli.md).
 
 ## Setup
 
@@ -33,7 +33,7 @@ Pass absolute paths to every tool.
 | Protocol versions | `2025-11-25`, `2025-06-18`, `2025-03-26`, `2024-11-05`. The server answers with the version the client asks for; for any other version it answers `2025-11-25` |
 | Capabilities | `tools` only (no resources or prompts) |
 | Server name | `cad-converter` |
-| Server version | `1.2.5` |
+| Server version | `1.2.6` |
 
 All four ContentaSoft servers run on the same host, which behaves like this:
 
@@ -61,6 +61,7 @@ All four ContentaSoft servers run on the same host, which behaves like this:
 | [`list_formats`](#list_formats) | List supported formats | yes | no | yes | no |
 | [`register_license`](#register_license) | Register a license key | no | no | yes | yes |
 | [`render_model`](#render_model) | Render 3D model thumbnails | yes | no | yes | no |
+| [`web_ready_glb`](#web_ready_glb) | Make a web-ready GLB | no | yes | no | no |
 
 Destructive: the tool can replace a file that already exists. Network: the tool uses the internet.
 
@@ -152,7 +153,8 @@ Destructive: the tool can replace a file that already exists. Network: the tool 
 | `texture_quality` | integer or string | no | Texture encoding quality, a whole number from 1 (smallest) to 10 (best). Default: 8. |
 | `texture_max_size` | integer or string | no | Largest texture side in pixels when textures are converted, such as 2048. Default: no limit; 0 or none removes a limit a preset sets. |
 | `texture_pow2` | boolean | no | Resize converted textures to the nearest power of two (WebGL 1). Default: false. |
-| `lods` | string | no | glTF/GLB only: also write LOD files, one per ratio: "0.5,0.25" or "50%,25%" writes name.lod1 and name.lod2. Each ratio is a target share of the main file's triangles; a mesh that cannot be simplified further without visible damage keeps more. With max_size_mb the LOD files are made from the already reduced main file. They are written without textures (skins and animations stay) and are listed in the result's web.lodFiles. Ratios must fall; at most four; "none" removes the LOD files a preset sets. |
+| `lods` | string | no | glTF/GLB only: also write LOD files, one per ratio: "0.5,0.25" or "50%,25%" writes name.lod1 and name.lod2. Each ratio is a target share of the main file's triangles; a mesh that cannot be simplified further without visible damage keeps more. With max_size_mb the LOD files are made from the already reduced main file. They are written without textures by default (skins and animations stay) and are listed in the result's web.lodFiles. Ratios must fall; at most four; "none" removes the LOD files a preset sets. |
+| `lod_textures` | string | no | For glTF/GLB lods, strip (default) omits textures. Use keep to include the main file's textures in each standalone LOD. One of: `strip`, `keep`. |
 | `instancing` | boolean | no | glTF/GLB only: write a mesh that is placed several times once (EXT_mesh_gpu_instancing). Node names are not kept. Not with assembly merge. Default: false. |
 | `quantize` | string | no | With compress or compress_fallback: standard (default), fine (more precise positions and normals, slightly larger) or off. One of: `standard`, `fine`, `off`. |
 | `simplify_mode` | string | no | glTF/GLB decimate: quality (default: keeps texture coordinates and stops at the error limit, so it may keep more triangles than asked; web.achievedRatio and web.stoppedForQuality say so) or aggressive (forces the target triangle ratio). max_size_mb always forces its size. One of: `quality`, `aggressive`. |
@@ -193,7 +195,8 @@ Destructive: the tool can replace a file that already exists. Network: the tool 
 | `texture_quality` | integer or string | no | Texture encoding quality, a whole number from 1 (smallest) to 10 (best). Default: 8. |
 | `texture_max_size` | integer or string | no | Largest texture side in pixels when textures are converted, such as 2048. Default: no limit; 0 or none removes a limit a preset sets. |
 | `texture_pow2` | boolean | no | Resize converted textures to the nearest power of two (WebGL 1). Default: false. |
-| `lods` | string | no | glTF/GLB only: also write LOD files, one per ratio: "0.5,0.25" or "50%,25%" writes name.lod1 and name.lod2. Each ratio is a target share of the main file's triangles; a mesh that cannot be simplified further without visible damage keeps more. With max_size_mb the LOD files are made from the already reduced main file. They are written without textures (skins and animations stay) and are listed in the result's web.lodFiles. Ratios must fall; at most four; "none" removes the LOD files a preset sets. |
+| `lods` | string | no | glTF/GLB only: also write LOD files, one per ratio: "0.5,0.25" or "50%,25%" writes name.lod1 and name.lod2. Each ratio is a target share of the main file's triangles; a mesh that cannot be simplified further without visible damage keeps more. With max_size_mb the LOD files are made from the already reduced main file. They are written without textures by default (skins and animations stay) and are listed in the result's web.lodFiles. Ratios must fall; at most four; "none" removes the LOD files a preset sets. |
+| `lod_textures` | string | no | For glTF/GLB lods, strip (default) omits textures. Use keep to include the main file's textures in each standalone LOD. One of: `strip`, `keep`. |
 | `instancing` | boolean | no | glTF/GLB only: write a mesh that is placed several times once (EXT_mesh_gpu_instancing). Node names are not kept. Not with assembly merge. Default: false. |
 | `quantize` | string | no | With compress or compress_fallback: standard (default), fine (more precise positions and normals, slightly larger) or off. One of: `standard`, `fine`, `off`. |
 | `simplify_mode` | string | no | glTF/GLB decimate: quality (default: keeps texture coordinates and stops at the error limit, so it may keep more triangles than asked; web.achievedRatio and web.stoppedForQuality say so) or aggressive (forces the target triangle ratio). max_size_mb always forces its size. One of: `quality`, `aggressive`. |
@@ -236,7 +239,7 @@ Destructive: the tool can replace a file that already exists. Network: the tool 
 
 ### get_license_status
 
-**Get license and trial status.** Get the license and trial state before converting: registered or trial, free conversions left (freeFilesRemaining), and what exports become after them (afterFreeFiles: draft_quality = Draft tessellation and a trial note in the file). nextOutput says what the next export will be: clean or draft_quality. On a trial, buyUrl is the buy page and listPriceUsd the lifetime licence price in US dollars (a sale on the buy page can be lower); both are null when registered.
+**Get license and trial status.** Get the license and trial state before converting: registered or trial, free conversions left (freeFilesRemaining), and what exports become after them (afterFreeFiles: draft_quality = Draft tessellation and a trial note in the file). nextOutput says what the next export will be: clean or draft_quality. On a trial, buyUrl is the buy page and listPriceUsd the lifetime licence price in US dollars (a sale on the buy page can be lower); both are null when registered. After buying, call register_license with the purchase email and licence key so the next export is clean.
 
 No parameters.
 
@@ -265,3 +268,13 @@ No parameters.
 | `output_path` | string | yes | Absolute PNG path; with several views each gets -\<view\> before .png; an existing folder gets \<model\>-\<view\>.png. |
 | `views` | array of string | no | Views to draw (default front, side, top, iso). |
 | `size` | integer | no | Width and height in pixels (default 512). Range: 64 to 4096. |
+
+### web_ready_glb
+
+**Make a web-ready GLB.** Make a STEP, IGES, BREP or mesh file small enough for a web page or game, as a compressed GLB under max_mb (default 1).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `input_path` | string | yes | Absolute path to the source 3D file (STEP, IGES, BREP, STL, OBJ, glTF/GLB, FBX ...) |
+| `max_mb` | number | no | The largest GLB to write, in MB (1 MB = 1,000,000 bytes), from 0.1 to 100. Default: 1. The result's withinBudget is false when the smallest file reached is still over it. Range: 0.1 to 100. |
+| `output_dir` | string | no | Absolute path of the folder to write the GLB in. Default: the source's folder. |
