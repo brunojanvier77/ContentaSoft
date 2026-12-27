@@ -2,7 +2,7 @@
 
 `contenta` is the command line of Contenta Converter. It is installed with the desktop app, in `%LOCALAPPDATA%\Programs\ContentaConverter\`, and the installer adds that folder to your user `PATH`.
 
-Generated from `contenta catalog`, version 9.3.5. The same reference is on the website: [www.contenta-converter.com/docs/cli.html](https://www.contenta-converter.com/docs/cli.html).
+Generated from `contenta catalog`, version 9.3.7. The same reference is on the website: [www.contenta-converter.com/docs/cli.html](https://www.contenta-converter.com/docs/cli.html).
 
 ```powershell
 contenta <command> [arguments] [options]
@@ -85,6 +85,7 @@ Trial keys, present only when they apply:
 | `trialNotice` | one sentence about the trial, for the user |
 | `freeFilesRemaining` | free full-quality files left on this computer |
 | `buyUrl` | where to buy a licence |
+| `listPriceUsd` |  |
 
 With `--json --progress` a long command first prints one progress line per finished item (NDJSON), then the result object last. A script that wants only the result skips the lines that start with `{"type":"progress"`. Progress keys:
 
