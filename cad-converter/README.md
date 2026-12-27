@@ -4,7 +4,7 @@ Turn STEP and IGES files into STL, OBJ, 3MF, glTF/GLB, FBX and other mesh format
 
 [Download the free trial](https://www.contenta-software.com/3dcadconverter/) | [CLI reference](cli.md) | [MCP server reference](mcp-server.md)
 
-Documented version: **1.0.32**.
+Documented version: **1.2.6**.
 
 ## What it does
 
@@ -52,7 +52,7 @@ Also in 1.0.25:
 The CLI is installed with the desktop app. A default install is per-user, in `%LOCALAPPDATA%\Programs\CadConverter\`, and the installer adds that folder to your user `PATH`. Open a new terminal after installing, then check:
 
 ```powershell
-cadconvert --version    # 1.0.32 or later (prints the build id after a +)
+cadconvert --version    # 1.2.6 or later (prints the build id after a +)
 cadconvert status       # license or trial state, free conversions and trial days left
 cadconvert formats
 ```
@@ -81,7 +81,7 @@ Every command (except `catalog` and `serve`) takes `--json`, `--plain`, `--quiet
 
 ## Examples
 
-The examples use the 1.0.32 spellings.
+The examples use the 1.2.6 spellings.
 
 ```powershell
 # STEP to STL at the default (standard) quality
@@ -287,4 +287,4 @@ Exit 2 also covers a badly shaped license key, a `-f` that contradicts the outpu
 
 ## MCP server
 
-`cadconvert serve` starts an MCP server with 13 tools: `convert_cad`, `batch_convert_cad`, `get_file_info`, `detect_format`, `list_formats`, `get_bom`, `render_model`, `bake_ao`, `bake_environment`, `bake_impostor`, `bake_pbr`, `get_license_status` and `register_license`, each with a title and read-only, destructive and network hints. See the [MCP reference](mcp-server.md).
+`cadconvert serve` starts an MCP server with 14 tools: `convert_cad`, `batch_convert_cad`, `get_file_info`, `detect_format`, `list_formats`, `get_bom`, `render_model`, `bake_ao`, `bake_environment`, `bake_impostor`, `bake_pbr`, `web_ready_glb`, `get_license_status` and `register_license`, each with a title and read-only, destructive and network hints. See the [MCP reference](mcp-server.md).

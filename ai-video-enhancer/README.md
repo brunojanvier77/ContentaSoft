@@ -4,7 +4,7 @@ Upscale, stabilize, denoise and smooth old or low-quality videos on Windows, and
 
 [Download the free trial](https://www.contenta-software.com/aivideoenhancer/) | [CLI reference](cli.md) | [MCP server reference](mcp-server.md)
 
-Documented version: **2026.7.21**.
+Documented version: **2026.7.38**.
 
 ## What it does
 
@@ -34,7 +34,7 @@ Documented version: **2026.7.21**.
 The CLI is installed with the desktop app. A default install is per-user, in `%LOCALAPPDATA%\Programs\AIVideoEnhancerStudio\`, and the installer adds that folder to your user `PATH`. Open a new terminal after installing, then check:
 
 ```powershell
-aivideoenhancer --version    # 2026.7.21 or later (prints the build id after a +)
+aivideoenhancer --version    # 2026.7.38 or later (prints the build id after a +)
 aivideoenhancer status       # GPU, whether AI upscale can run here, license
 ```
 
@@ -66,7 +66,7 @@ You can also register in the desktop app. The [CLI reference](cli.md) lists ever
 
 ## Examples
 
-The examples use the 2026.7.21 spellings.
+The examples use the 2026.7.38 spellings.
 
 ```powershell
 # 2x upscale with light denoise, H.265 at CRF 18
@@ -131,7 +131,7 @@ With `--preset`, an interlaced source (DV, DVD, TV capture) gets `--deinterlace 
 | `--deinterlace` | `off`, `yadif`, `yadifbob`, `bwdif`, `bwdifbob` (one frame per field: 25i becomes 50p). With `--preset` and no value, interlaced sources get `yadif` |
 | `--sharpen` | `off`, `light`, `medium`, `strong` |
 | `--interpolate` | `off`, `30`, `60`: target frame rate. Only raises it; a clip already at or above the target is left as is |
-| `--codec` | `h264`, `h265`, `av1`, `vp9` (default `h265`) |
+| `--codec` | `h264`, `h265`, `av1`, `vp9`, `prores`, `dnxhr`, `copy` (default `h265`). `prores` (ProRes 422 HQ) and `dnxhr` (DNxHR HQ) are editing intermediates for NLE handoff (DaVinci Resolve, Premiere, Final Cut, Avid) written to a `.mov` (`.mp4` and `.mkv` outputs are refused); `copy` stream-copies without re-encoding |
 | `--crf` | 1-51, lower = better. A value outside the range exits 2 |
 | `--frame-batch` | Frames per upscaling pass; 0 = automatic from free VRAM (default) |
 | `--upscale-tile` | Accepted for older scripts; ignored |
@@ -223,4 +223,4 @@ Option values are checked before any work starts: an unknown value for `--upscal
 
 ## MCP server
 
-`aivideoenhancer serve` starts an MCP server with 7 tools: `enhance_video`, `get_file_info`, `list_presets`, `list_formats`, `get_status`, `get_license_status`, and `analyze_video` (the old name of `get_file_info`, still accepted). Each has a title and read-only, destructive and network hints. See the [MCP reference](mcp-server.md).
+`aivideoenhancer serve` starts an MCP server with 8 tools: `enhance_video`, `get_file_info`, `get_license_status`, `get_status`, `list_formats`, `list_presets`, `register_license` and `rescue_old_tape`, each with a title and read-only, destructive and network hints. `rescue_old_tape` restores a VHS, Video8, Hi8 or MiniDV capture into a free 10-second clip and before/after comparison video on the CPU without using a free export; the legacy alias `analyze_video` is still accepted for `get_file_info`. See the [MCP reference](mcp-server.md).

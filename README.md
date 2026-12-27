@@ -1,13 +1,13 @@
 # ContentaSoft
 
-Command-line tools and MCP servers for four Windows desktop apps that process images, video and 3D files on your own PC. Conversion, compression and CAD work run locally; your files are not uploaded.
+Command-line tools and MCP servers for four Windows desktop apps that process images, video and 3D files on your own PC. Conversion, compression, enhancement and CAD work run offline and locally with zero uploads (GDPR-friendly; the only network actions are optional license registration and Contenta Converter's opt-in Gemini `ai-transform`).
 
 | Product | CLI | MCP tools | What you get |
 |---------|-----|-----------|--------------|
-| [Contenta Converter](https://www.contenta-converter.com) 9.0.41 | [`contenta`](contenta-converter/cli.md) | [16](contenta-converter/mcp-server.md) | Batch image conversion (102 input extensions including 30 camera RAW, 28 output), resize, watermark, metadata, effects, batch rename and ZIP, icon sets, multi-page PDF and TIFF to one file per page, PDF albums and merges, photo slideshows |
-| [VideoRecompress Studio](https://www.contenta-software.com/videorecompress/) 2026.2.25 | [`videorecompress`](videorecompress/cli.md) | [8](videorecompress/mcp-server.md) | Smaller videos with H.265, AV1 or VP9, hardware encoding, 24 presets, batch and watch folders |
-| [AI Video Enhancer Studio](https://www.contenta-software.com/aivideoenhancer/) 2026.7.21 | [`aivideoenhancer`](ai-video-enhancer/cli.md) | [7](ai-video-enhancer/mcp-server.md) | NVIDIA Video Super Resolution upscaling, RIFE AI interpolation to 30/60 fps, stabilization, denoise, still frames, highlight reels |
-| [3D CAD Converter](https://www.contenta-software.com/3dcadconverter/) 1.0.32 | [`cadconvert`](cad-converter/cli.md) | [13](cad-converter/mcp-server.md) | STEP/IGES/BREP to STL, OBJ, 3MF, glTF/GLB, FBX and more; VRML in and out; 19 formats read, 14 written |
+| [Contenta Converter](https://www.contenta-converter.com) 9.3.5 | [`contenta`](contenta-converter/cli.md) | [16](contenta-converter/mcp-server.md) | Batch image conversion (102 input extensions including 30 camera RAW, legacy/archive and GIS formats such as QRP, ITHMB, PCD, PDN, MrSID, DjVu and EMF/WMF; 28 output), resize, watermark, metadata, effects, batch rename and ZIP, icon sets, multi-page PDF and TIFF to one file per page, PDF albums and merges, photo slideshows |
+| [VideoRecompress Studio](https://www.contenta-software.com/videorecompress/) 2026.2.42 | [`videorecompress`](videorecompress/cli.md) | [8](videorecompress/mcp-server.md) | Smaller videos with H.265, AV1 or VP9, hardware encoding, 27 presets, batch and watch folders |
+| [AI Video Enhancer Studio](https://www.contenta-software.com/aivideoenhancer/) 2026.7.38 | [`aivideoenhancer`](ai-video-enhancer/cli.md) | [8](ai-video-enhancer/mcp-server.md) | NVIDIA Video Super Resolution upscaling, RIFE AI interpolation to 30/60 fps, stabilization, denoise, VHS/Hi8/MiniDV rescue (`rescue_old_tape`), ProRes/DNxHR `.mov` NLE intermediates, still frames, highlight reels |
+| [3D CAD Converter](https://www.contenta-software.com/3dcadconverter/) 1.2.6 | [`cadconvert`](cad-converter/cli.md) | [14](cad-converter/mcp-server.md) | STEP/IGES/BREP to STL, OBJ, 3MF, glTF/GLB (including one-call `web_ready_glb`), FBX and more; VRML in and out; 19 formats read, 14 written |
 
 Each product folder has a README with the main commands and worked examples, plus two references generated from the app itself, so they match the version shown: a CLI reference (`cli.md`) with every command, option and exit code, and an MCP reference (`mcp-server.md`) with every tool, its title and its read-only, destructive and network hints.
 
@@ -52,7 +52,7 @@ aivideoenhancer --version
 cadconvert --version
 ```
 
-`--version` prints the version followed by a build id (`9.0.41+<id>`). If a command is not found, or prints an older version than the table above, an older copy is earlier on `PATH`: call the exe by its full path, or uninstall the old copy.
+`--version` prints the version followed by a build id (`9.3.5+<id>`). If a command is not found, or prints an older version than the table above, an older copy is earlier on `PATH`: call the exe by its full path, or uninstall the old copy.
 
 ### 3. Try it
 
@@ -100,10 +100,10 @@ Copy-Item -Recurse $env:TEMP\ContentaSoft\skills\* $env:USERPROFILE\.claude\skil
 
 | Skill | Covers |
 |-------|--------|
-| [contenta-image-processing](skills/contenta-image-processing/SKILL.md) | Conversion, marketplace and social sizes, watermark, metadata, icon sets, PDF albums and merges, slideshows |
+| [contenta-image-processing](skills/contenta-image-processing/SKILL.md) | Offline zero-upload conversion (incl. RAW, QRP, ITHMB, PCD, PDN, MrSID, DjVu, EMF/WMF), marketplace and social sizes, watermark, metadata, icon sets, PDF albums and merges, slideshows |
 | [contenta-video](skills/contenta-video/SKILL.md) | H.265/AV1/VP9 compression, presets, batch, watch folders |
-| [contenta-video-enhancer](skills/contenta-video-enhancer/SKILL.md) | Upscaling, interpolation, stabilization, denoise, still frames, highlight reels |
-| [contenta-cad](skills/contenta-cad/SKILL.md) | STEP/IGES to mesh, mesh quality, units, repair, batch |
+| [contenta-video-enhancer](skills/contenta-video-enhancer/SKILL.md) | Upscaling, interpolation, stabilization, denoise, `rescue_old_tape`, ProRes/DNxHR NLE handoff, still frames, highlight reels |
+| [contenta-cad](skills/contenta-cad/SKILL.md) | STEP/IGES to mesh, `web_ready_glb`, mesh quality, units, repair, batch |
 
 ## Trial and licensing
 

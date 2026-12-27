@@ -4,13 +4,13 @@ Convert, resize, watermark and tag thousands of photos from the command line on 
 
 [Download the free trial](https://www.contenta-converter.com) | [CLI reference](cli.md) | [MCP server reference](mcp-server.md)
 
-Documented version: **9.0.41**.
+Documented version: **9.3.5**.
 
 Before a large conversion, try the [report archive checks](archive-tests.md) or [image batch tests](image-batch-tests.md).
 
 ## What it does
 
-- **Reads 102 file extensions, writes 28.** Input includes JPG, PNG, WebP, HEIC/HEIF, AVIF, JPEG XL, TIFF, PSD/PSB, PDF, SVG, EPS, DjVu, JPEG 2000 and 30 camera RAW extensions (CR2, CR3, NEF, ARW, RAF, DNG, ORF, RW2 and more). Run `contenta formats` for the full list.
+- **Reads 102 file extensions, writes 28.** Input includes JPG, PNG, WebP, HEIC/HEIF, AVIF, JPEG XL, TIFF, PSD/PSB, PDF, SVG, EPS, DjVu (`.djvu`), JPEG 2000, legacy/archive and GIS formats such as QuickReport (`.qrp`), iPod/iPhone photo thumbs (`.ithmb`), Kodak Photo CD (`.pcd`), Paint.NET (`.pdn`), MrSID (`.sid`), and Windows metafiles (`.emf`/`.wmf`), plus 30 camera RAW extensions (CR2, CR3, NEF, ARW, RAF, DNG, ORF, RW2 and more). Conversion runs locally on your PC with zero uploads (GDPR-friendly; only optional license registration and opt-in Gemini `ai-transform` use the network). Run `contenta formats` for the full list on your installed build.
 - **Batch conversion** of whole folders with parallel workers, resize by size or percentage, output filename patterns, batch rename and ZIP packaging.
 - **Multi-page PDF and TIFF**: every page converts, as one numbered file per page or as one multi-page PDF or TIFF (see [Multi-page PDF and TIFF](#multi-page-pdf-and-tiff)).
 - **51 effects in 7 categories** (color, enhance, blur/sharpen, artistic, distortion, correction, transforms). Run `contenta effects`.
@@ -27,7 +27,7 @@ Before a large conversion, try the [report archive checks](archive-tests.md) or 
 The CLI is installed with the desktop app. A default install is per-user, in `%LOCALAPPDATA%\Programs\ContentaConverter\`, and the installer adds that folder to your user `PATH`. Open a new terminal after installing, then check:
 
 ```powershell
-contenta --version    # 9.0.41 or later (prints the build id after a +)
+contenta --version    # 9.3.5 or later (prints the build id after a +)
 contenta status       # version, license state, clean outputs left and bundled tools
 ```
 

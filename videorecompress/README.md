@@ -4,13 +4,13 @@ Shrink phone, camera, drone and screen-recording videos by re-encoding them to H
 
 [Download the free trial](https://www.contenta-software.com/videorecompress/) | [CLI reference](cli.md) | [MCP server reference](mcp-server.md)
 
-Documented version: **2026.2.25**.
+Documented version: **2026.2.42**.
 
 ## What it does
 
 - **Codecs**: H.264, H.265 (HEVC), AV1, VP9, or `copy` to keep the video stream.
 - **Hardware encoding** on NVIDIA (NVENC), Intel (QSV) and AMD (AMF) when available, software encoding otherwise.
-- **24 named presets** for common jobs (phone archive, wedding archive, dashcam, screen recordings, WhatsApp, Discord and more).
+- **27 named presets** for common jobs (phone archive, wedding archive, dashcam, screen recordings, WhatsApp, Discord, YouTube Shorts, web MP4/AV1 WebM and more; `mcp-server.md` lists all 27 IDs and `videorecompress presets` prints their settings).
 - **Batch** a folder with parallel workers; **watch** a folder and compress new files.
 - **Checks every output** (duration, streams) before reporting success.
 - **Extras**: resize, denoise, deinterlace, frame rate, trim, text or image watermark, SSIM/VMAF measurement.
@@ -20,7 +20,7 @@ Documented version: **2026.2.25**.
 The CLI is installed with the desktop app. A default install is per-user, in `%LOCALAPPDATA%\Programs\VideoRecompressStudio\`, and the installer adds that folder to your user `PATH`. Open a new terminal after installing, then check:
 
 ```powershell
-videorecompress --version    # 2026.2.25 or later (prints the build id after a +)
+videorecompress --version    # 2026.2.42 or later (prints the build id after a +)
 videorecompress status       # license, clean files left, bundled tools, GPU encoders
 ```
 
@@ -47,7 +47,7 @@ Options available on every command (except `catalog` and `serve`): `--json` (one
 
 ## Examples
 
-The examples use the 2026.2.25 spellings.
+The examples use the 2026.2.42 spellings.
 
 ```powershell
 # What is in the file?
@@ -169,6 +169,9 @@ Trim times are measured on the source video. `keep-first` keeps the first `--tri
 | `instagram_reels` | H.264 | 23 | 30-45% |
 | `tiktok` | H.264 | 23 | 30-45% |
 | `iphone_to_mp4` | H.264 | 20 | 10-25% |
+| `youtube_shorts` | *(see `videorecompress presets`)* | | |
+| `web_mp4` | *(see `videorecompress presets`)* | | |
+| `web_av1_webm` | *(see `videorecompress presets`)* | | |
 | `gif_creator` | tool | | |
 | `youtube_thumbnails` | tool | | |
 | `video_contact_sheet` | tool | | |
@@ -216,4 +219,4 @@ A `watch` that cannot start (missing folder, unknown preset, bad watermark optio
 
 ## MCP server
 
-`videorecompress serve` starts an MCP server with 8 tools: `get_file_info`, `recompress_video`, `batch_recompress`, `estimate_savings`, `list_presets`, `list_formats`, `get_license_status`, and `analyze_video` (the old name of `get_file_info`, still accepted). Each has a title and read-only, destructive and network hints. See the [MCP reference](mcp-server.md).
+`videorecompress serve` starts an MCP server with 8 tools: `batch_recompress`, `estimate_savings`, `get_file_info`, `get_license_status`, `list_formats`, `list_presets`, `recompress_video` and `register_license`, each with a title and read-only, destructive and network hints. The legacy alias `analyze_video` is still accepted for `get_file_info`. See the [MCP reference](mcp-server.md).
