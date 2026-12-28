@@ -2,7 +2,7 @@
 
 `cadconvert` is the command line of 3D CAD Converter. It is installed with the desktop app, in `%LOCALAPPDATA%\Programs\CadConverter\`, and the installer adds that folder to your user `PATH`.
 
-Generated from `cadconvert catalog`, version 1.2.6. The same reference is on the website: [www.contenta-software.com/3dcadconverter/docs/cli.html](https://www.contenta-software.com/3dcadconverter/docs/cli.html).
+Generated from `cadconvert catalog`, version 1.2.8. The same reference is on the website: [www.contenta-software.com/3dcadconverter/docs/cli.html](https://www.contenta-software.com/3dcadconverter/docs/cli.html).
 
 ```powershell
 cadconvert <command> [arguments] [options]
@@ -19,16 +19,17 @@ Every command has `--help`. Older spellings of some commands and options still w
 | [`cadconvert bake-env <file> --out <out>`](#cadconvert-bake-env) | Prefilter an HDR/EXR sky panorama into a Babylon .env v2 IBL environment. |
 | [`cadconvert bake-impostor <file> --out <out>`](#cadconvert-bake-impostor) | Render N orthographic azimuth views into a far-card impostor atlas, JSON descriptor and optional GLB. |
 | [`cadconvert bake-pbr <file> --out <out>`](#cadconvert-bake-pbr) | Synthesize seamless PBR maps (albedo, normal, ORM) and optional standalone KTX2 from one texture. |
-| [`cadconvert batch <input>`](#cadconvert-batch) | Batch convert a folder of 3D files. |
+| [`cadconvert batch <input>`](#cadconvert-batch) | Batch convert a folder of 3D files. A 2D drawing (DXF/DWG without 3D faces) is left out: JSON leftOut, line "{n} 2D drawings left out, {m} 3D files converted", exit code unchanged. After the free conversions an unlicensed PC writes 3 trial exports a day; a file past them is left out: JSON trialLeftOut, line "Left out by the trial's daily number: {n} of {total}", exit code 4. Neither is counted as failed. |
 | [`cadconvert catalog`](#cadconvert-catalog) | Print every CLI command and MCP tool as JSON (for AI agents, docs and the website). |
-| [`cadconvert convert <input>`](#cadconvert-convert) | Convert a 3D file, or several in one run (cadconvert convert a.step b.step c.step -f glb): one run for many files is much faster than one run per file. For a whole folder use batch. |
+| [`cadconvert convert <input>`](#cadconvert-convert) | Convert a 3D file, or several in one run (cadconvert convert a.step b.step c.step -f glb): one run for many files is much faster than one run per file. For a whole folder use batch. A 2D drawing (DXF/DWG without 3D faces) is left out: JSON leftOut, line "{n} 2D drawings left out, {m} 3D files converted", exit code unchanged. After the free conversions an unlicensed PC writes 3 trial exports a day; a file past them is left out: JSON trialLeftOut, line "Left out by the trial's daily number: {n} of {total}", exit code 4. Neither is counted as failed. |
 | [`cadconvert formats`](#cadconvert-formats) | List all supported 3D formats. |
 | [`cadconvert info <file>`](#cadconvert-info) | Display information about a 3D file. |
 | [`cadconvert register <email> <key>`](#cadconvert-register) | Register your license. |
 | [`cadconvert render <file> --out <out>`](#cadconvert-render) | Draw a lit PNG thumbnail of a 3D file from one or more views. |
 | [`cadconvert serve`](#cadconvert-serve) | Start MCP server for AI agent integration. |
-| [`cadconvert status`](#cadconvert-status) | Show the license and trial state: registered or trial, free conversions left (the trial has no end date), and what exports become after them (Draft quality with a trial note). |
-| [`cadconvert watch <input>`](#cadconvert-watch) | Watch a folder and auto-convert new 3D files. |
+| [`cadconvert status`](#cadconvert-status) | Show the license and trial state: registered or trial, free conversions left (the trial has no end date), and trial exports left today after them (Draft quality with a trial note). |
+| [`cadconvert watch <input>`](#cadconvert-watch) | Watch a folder and auto-convert new 3D files. After the free conversions an unlicensed PC writes 3 trial exports a day; a file past them is left out: JSON trialLeftOut, line "Left out by the trial's daily number: {n} of {total}", exit code 4. It is not counted as failed. |
+| [`cadconvert web <input>`](#cadconvert-web) | Convert a 3D file to a compressed Y-up GLB under a size budget (default 1 MB). |
 
 ## Output options
 
@@ -79,6 +80,7 @@ Trial keys, present only when they apply:
 | `trialNotice` | one sentence about the trial, for the user |
 | `freeFilesRemaining` | free full-quality files left on this computer |
 | `buyUrl` | where to buy a licence |
+| `listPriceUsd` |  |
 
 With `--json --progress` a long command first prints one progress line per finished item (NDJSON), then the result object last. A script that wants only the result skips the lines that start with `{"type":"progress"`. Progress keys:
 
@@ -189,7 +191,7 @@ Output options: `--json`, `--plain`, `--quiet`, `--verbose`, `--progress`.
 
 ### cadconvert batch
 
-Batch convert a folder of 3D files.
+Batch convert a folder of 3D files. A 2D drawing (DXF/DWG without 3D faces) is left out: JSON leftOut, line "{n} 2D drawings left out, {m} 3D files converted", exit code unchanged. After the free conversions an unlicensed PC writes 3 trial exports a day; a file past them is left out: JSON trialLeftOut, line "Left out by the trial's daily number: {n} of {total}", exit code 4. Neither is counted as failed.
 
 ```
 cadconvert batch <input> [options]
@@ -213,11 +215,11 @@ cadconvert batch <input> [options]
 | `--repair` | boolean | Repair STEP/IGES/BREP surfaces before meshing: fixes broken edges and faces and closes small gaps. No effect on mesh sources (STL, OBJ ...) |
 | `--units` | string | Target units (mm, cm, in, m, ft). |
 | `--binary` | boolean | Binary output for STL/PLY. |
-| `--up-axis` | string | Rotate the model so this axis points up: y (game engines, glTF, three.js) or z (CAD, 3D printing). Default: unchanged. A STEP/IGES/BREP re-export cannot be rotated and says so. |
+| `--up-axis` | string | Rotate the model so this axis points up: y (game engines, glTF, three.js) or z (CAD, 3D printing). Default: unchanged, except that a STEP/IGES/BREP source written as glTF/GLB (Y-up by specification) is turned Y-up so it stands upright. Use z or unchanged to keep the CAD axes. A STEP/IGES/BREP re-export cannot be rotated and says so. |
 | `--decimate` | string | Reduce mesh sources (STL, OBJ, PLY, glTF, FBX, 3MF ...) to this share of their triangles: 0.25 or 25% keeps about a quarter. STEP/IGES/BREP are tessellated, not reduced - use --quality. |
 | `--max-size` | string | glTF/GLB only: the largest file to write, in MB (5, 0.5 or 15MB; 1 MB = 1,000,000 bytes). A file over it is written again with fewer triangles until it fits, down to 5% of its triangles. One that still does not fit is written at the smallest size reached, reported as over budget, and the exit code is 4 (partial). On a glTF/GLB source the textures come first: with --textures their size limit is lowered; with textures kept as they are, they are converted to WebP (then scaled down) before any triangle goes. |
 | `--compress` | boolean | glTF/GLB only: compress the meshes with meshopt (gltfpack); the file is often 5 to 10 times smaller. The viewer must support EXT_meshopt_compression (three.js, Babylon.js, Blender 3.0+, Unity glTFast). |
-| `--assembly` | string | STEP assemblies: preserve (default) writes one file per top-level body of a STEP that has several; merge writes every body into one file. A one-root assembly is one file either way. For glTF/GLB output, merge also joins the meshes into one (node names are not kept), but only together with a web option (--textures, --lods, --quantize, --compress-fallback, --keep-extras); a plain conversion or --compress alone keeps the nodes. |
+| `--assembly` | string | STEP assemblies: preserve (default) writes one file per top-level body of a STEP that has several; merge writes every body into one file. A one-root assembly is one file either way, except with parts: one file per placed part at every depth of the assembly, in assembly position, named after the part (a repeated part gets \_1, \_2 ...); a glTF/GLB keeps every part as a named node of one file. For glTF/GLB output, merge also joins the meshes into one (node names are not kept), but only together with a web option (--textures, --lods, --quantize, --compress-fallback, --keep-extras); a plain conversion or --compress alone keeps the nodes. |
 | `--textures` | string | glTF/GLB only: keep (default), ktx2 or webp. ktx2 converts every texture to KTX2 (Basis Universal), the one format that stays compressed in GPU memory; the viewer needs a KTX2 transcoder (three.js KTX2Loader, Babylon.js). webp makes the download smaller only. |
 | `--keep-textures` | string | glTF/GLB only: all (default, keep all texture maps), base-color (keep baseColorTexture only and strip normal, metallic-roughness, occlusion, emissive and KHR material texture maps) or none (strip all textures). |
 | `--texture-mode` | string | With --textures ktx2: auto (default: ETC1S for colour textures, UASTC for normal and data maps), etc1s (smallest) or uastc (best quality, larger). |
@@ -253,7 +255,7 @@ cadconvert catalog
 
 ### cadconvert convert
 
-Convert a 3D file, or several in one run (cadconvert convert a.step b.step c.step -f glb): one run for many files is much faster than one run per file. For a whole folder use batch.
+Convert a 3D file, or several in one run (cadconvert convert a.step b.step c.step -f glb): one run for many files is much faster than one run per file. For a whole folder use batch. A 2D drawing (DXF/DWG without 3D faces) is left out: JSON leftOut, line "{n} 2D drawings left out, {m} 3D files converted", exit code unchanged. After the free conversions an unlicensed PC writes 3 trial exports a day; a file past them is left out: JSON trialLeftOut, line "Left out by the trial's daily number: {n} of {total}", exit code 4. Neither is counted as failed.
 
 ```
 cadconvert convert <input> [options]
@@ -273,11 +275,11 @@ cadconvert convert <input> [options]
 | `--repair` | boolean | Repair STEP/IGES/BREP surfaces before meshing: fixes broken edges and faces and closes small gaps. No effect on mesh sources (STL, OBJ ...) |
 | `--units` | string | Target units (mm, cm, in, m, ft). |
 | `--binary` | boolean | Binary output for STL/PLY. |
-| `--up-axis` | string | Rotate the model so this axis points up: y (game engines, glTF, three.js) or z (CAD, 3D printing). Default: unchanged. A STEP/IGES/BREP re-export cannot be rotated and says so. |
+| `--up-axis` | string | Rotate the model so this axis points up: y (game engines, glTF, three.js) or z (CAD, 3D printing). Default: unchanged, except that a STEP/IGES/BREP source written as glTF/GLB (Y-up by specification) is turned Y-up so it stands upright. Use z or unchanged to keep the CAD axes. A STEP/IGES/BREP re-export cannot be rotated and says so. |
 | `--decimate` | string | Reduce mesh sources (STL, OBJ, PLY, glTF, FBX, 3MF ...) to this share of their triangles: 0.25 or 25% keeps about a quarter. STEP/IGES/BREP are tessellated, not reduced - use --quality. |
 | `--max-size` | string | glTF/GLB only: the largest file to write, in MB (5, 0.5 or 15MB; 1 MB = 1,000,000 bytes). A file over it is written again with fewer triangles until it fits, down to 5% of its triangles. One that still does not fit is written at the smallest size reached, reported as over budget, and the exit code is 4 (partial). On a glTF/GLB source the textures come first: with --textures their size limit is lowered; with textures kept as they are, they are converted to WebP (then scaled down) before any triangle goes. |
 | `--compress` | boolean | glTF/GLB only: compress the meshes with meshopt (gltfpack); the file is often 5 to 10 times smaller. The viewer must support EXT_meshopt_compression (three.js, Babylon.js, Blender 3.0+, Unity glTFast). |
-| `--assembly` | string | STEP assemblies: preserve (default) writes one file per top-level body of a STEP that has several; merge writes every body into one file. A one-root assembly is one file either way. For glTF/GLB output, merge also joins the meshes into one (node names are not kept), but only together with a web option (--textures, --lods, --quantize, --compress-fallback, --keep-extras); a plain conversion or --compress alone keeps the nodes. |
+| `--assembly` | string | STEP assemblies: preserve (default) writes one file per top-level body of a STEP that has several; merge writes every body into one file. A one-root assembly is one file either way, except with parts: one file per placed part at every depth of the assembly, in assembly position, named after the part (a repeated part gets \_1, \_2 ...); a glTF/GLB keeps every part as a named node of one file. For glTF/GLB output, merge also joins the meshes into one (node names are not kept), but only together with a web option (--textures, --lods, --quantize, --compress-fallback, --keep-extras); a plain conversion or --compress alone keeps the nodes. |
 | `--textures` | string | glTF/GLB only: keep (default), ktx2 or webp. ktx2 converts every texture to KTX2 (Basis Universal), the one format that stays compressed in GPU memory; the viewer needs a KTX2 transcoder (three.js KTX2Loader, Babylon.js). webp makes the download smaller only. |
 | `--keep-textures` | string | glTF/GLB only: all (default, keep all texture maps), base-color (keep baseColorTexture only and strip normal, metallic-roughness, occlusion, emissive and KHR material texture maps) or none (strip all textures). |
 | `--texture-mode` | string | With --textures ktx2: auto (default: ETC1S for colour textures, UASTC for normal and data maps), etc1s (smallest) or uastc (best quality, larger). |
@@ -334,6 +336,7 @@ cadconvert info <file> [options]
 |---|---|---|
 | `--bom` | boolean | STEP only: also list the parts (name, quantity, solids, faces, size in mm), one row per unique part. |
 | `--bom-csv` | string | STEP only: write the part list as CSV to this file (the same columns as the app's BOM export). |
+| `--assembly-tree` | boolean | STEP only: show each placement with its parent and full assembly path. |
 | `--extract-textures` | string | glTF/GLB only: write every texture image into this folder (PNG and JPEG as they are, WebP and KTX2 decoded to PNG); each texture in the JSON names its file. |
 | `--check-colours` | boolean | STEP over 10 MB: also count the colours a conversion carries (a second OpenCascade pass, about as long as the info itself). Smaller STEP files are always checked; without it a larger one reports the colours as not checked (hasMaterials and materialCount left out, coloursChecked false). IGES and BREP carry no colours. |
 
@@ -384,7 +387,7 @@ cadconvert serve
 
 ### cadconvert status
 
-Show the license and trial state: registered or trial, free conversions left (the trial has no end date), and what exports become after them (Draft quality with a trial note).
+Show the license and trial state: registered or trial, free conversions left (the trial has no end date), and trial exports left today after them (Draft quality with a trial note).
 
 ```
 cadconvert status
@@ -394,7 +397,7 @@ Output options: `--json`, `--plain`, `--quiet`, `--verbose`, `--progress`.
 
 ### cadconvert watch
 
-Watch a folder and auto-convert new 3D files.
+Watch a folder and auto-convert new 3D files. After the free conversions an unlicensed PC writes 3 trial exports a day; a file past them is left out: JSON trialLeftOut, line "Left out by the trial's daily number: {n} of {total}", exit code 4. It is not counted as failed.
 
 ```
 cadconvert watch <input> [options]
@@ -418,11 +421,11 @@ cadconvert watch <input> [options]
 | `--repair` | boolean | Repair STEP/IGES/BREP surfaces before meshing: fixes broken edges and faces and closes small gaps. No effect on mesh sources (STL, OBJ ...) |
 | `--units` | string | Target units (mm, cm, in, m, ft). |
 | `--binary` | boolean | Binary output for STL/PLY. |
-| `--up-axis` | string | Rotate the model so this axis points up: y (game engines, glTF, three.js) or z (CAD, 3D printing). Default: unchanged. A STEP/IGES/BREP re-export cannot be rotated and says so. |
+| `--up-axis` | string | Rotate the model so this axis points up: y (game engines, glTF, three.js) or z (CAD, 3D printing). Default: unchanged, except that a STEP/IGES/BREP source written as glTF/GLB (Y-up by specification) is turned Y-up so it stands upright. Use z or unchanged to keep the CAD axes. A STEP/IGES/BREP re-export cannot be rotated and says so. |
 | `--decimate` | string | Reduce mesh sources (STL, OBJ, PLY, glTF, FBX, 3MF ...) to this share of their triangles: 0.25 or 25% keeps about a quarter. STEP/IGES/BREP are tessellated, not reduced - use --quality. |
 | `--max-size` | string | glTF/GLB only: the largest file to write, in MB (5, 0.5 or 15MB; 1 MB = 1,000,000 bytes). A file over it is written again with fewer triangles until it fits, down to 5% of its triangles. One that still does not fit is written at the smallest size reached, reported as over budget, and the exit code is 4 (partial). On a glTF/GLB source the textures come first: with --textures their size limit is lowered; with textures kept as they are, they are converted to WebP (then scaled down) before any triangle goes. |
 | `--compress` | boolean | glTF/GLB only: compress the meshes with meshopt (gltfpack); the file is often 5 to 10 times smaller. The viewer must support EXT_meshopt_compression (three.js, Babylon.js, Blender 3.0+, Unity glTFast). |
-| `--assembly` | string | STEP assemblies: preserve (default) writes one file per top-level body of a STEP that has several; merge writes every body into one file. A one-root assembly is one file either way. For glTF/GLB output, merge also joins the meshes into one (node names are not kept), but only together with a web option (--textures, --lods, --quantize, --compress-fallback, --keep-extras); a plain conversion or --compress alone keeps the nodes. |
+| `--assembly` | string | STEP assemblies: preserve (default) writes one file per top-level body of a STEP that has several; merge writes every body into one file. A one-root assembly is one file either way, except with parts: one file per placed part at every depth of the assembly, in assembly position, named after the part (a repeated part gets \_1, \_2 ...); a glTF/GLB keeps every part as a named node of one file. For glTF/GLB output, merge also joins the meshes into one (node names are not kept), but only together with a web option (--textures, --lods, --quantize, --compress-fallback, --keep-extras); a plain conversion or --compress alone keeps the nodes. |
 | `--textures` | string | glTF/GLB only: keep (default), ktx2 or webp. ktx2 converts every texture to KTX2 (Basis Universal), the one format that stays compressed in GPU memory; the viewer needs a KTX2 transcoder (three.js KTX2Loader, Babylon.js). webp makes the download smaller only. |
 | `--keep-textures` | string | glTF/GLB only: all (default, keep all texture maps), base-color (keep baseColorTexture only and strip normal, metallic-roughness, occlusion, emissive and KHR material texture maps) or none (strip all textures). |
 | `--texture-mode` | string | With --textures ktx2: auto (default: ETC1S for colour textures, UASTC for normal and data maps), etc1s (smallest) or uastc (best quality, larger). |
@@ -445,5 +448,24 @@ cadconvert watch <input> [options]
 | `--preset` | string | Start from a built-in preset: web-game (GLB, meshopt compression, KTX2 textures up to 2048 px), 3d-printing, visualization, engineering or mesh-review. Options given on the command line override the preset's values; --profile wins when both are given. |
 | `--overwrite` | boolean | Replace an output file that already exists. |
 | `--skip-existing` | boolean | Leave an input alone when its output file already exists, so a re-run only converts what is missing (a skipped file is not converted and costs no free conversion). |
+
+Output options: `--json`, `--plain`, `--quiet`, `--verbose`, `--progress`.
+
+### cadconvert web
+
+Convert a 3D file to a compressed Y-up GLB under a size budget (default 1 MB).
+
+```
+cadconvert web <input> [options]
+```
+
+| Argument | Description |
+|---|---|
+| `<input>` | Input 3D file (STEP, IGES, BREP, STL, OBJ, glTF/GLB, FBX ...) |
+
+| Option | Type | Description |
+|---|---|---|
+| `--max-mb` | string | Largest GLB to write, in MB (from 0.1 to 100). Default: 1. |
+| `--output` | string | Output GLB file or folder. Default: next to the input with a .glb extension. |
 
 Output options: `--json`, `--plain`, `--quiet`, `--verbose`, `--progress`.

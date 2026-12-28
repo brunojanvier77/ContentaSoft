@@ -6,7 +6,7 @@ allowed-tools: Bash
 
 # Contenta Converter (image processing)
 
-Use the `contenta` CLI (Contenta Converter 9.3.5, Windows; `--max-bytes`, `run`, `check --no-text` and the alpha fields of `info` need 9.2.0+). Default per-user install: `%LOCALAPPDATA%\Programs\ContentaConverter\contenta.exe`, on the user PATH. Check with `contenta --version` (it prints the build id after a `+`). Full reference: https://github.com/brunojanvier77/ContentaSoft/blob/main/contenta-converter/cli.md
+Use the `contenta` CLI (Contenta Converter 9.3.8, Windows; `--max-bytes`, `run`, `check --no-text` and the alpha fields of `info` need 9.2.0+). Default per-user install: `%LOCALAPPDATA%\Programs\ContentaConverter\contenta.exe`, on the user PATH. Check with `contenta --version` (it prints the build id after a `+`). Full reference: https://github.com/brunojanvier77/ContentaSoft/blob/main/contenta-converter/cli.md
 
 **Privacy (offline, zero-upload, GDPR-friendly):** conversion, batch processing, metadata edits, PDF/TIFF splitting, and `check --no-text` (Windows OCR) all run locally on the user's PC with zero uploads. Only optional license registration (`register` / `register_license`) and opt-in `ai-transform` / `ai_transform` (which requires the user's own `GEMINI_API_KEY`) use the network.
 

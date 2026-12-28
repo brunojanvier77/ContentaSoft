@@ -4,7 +4,7 @@ Turn STEP and IGES files into STL, OBJ, 3MF, glTF/GLB, FBX and other mesh format
 
 [Download the free trial](https://www.contenta-software.com/3dcadconverter/) | [CLI reference](cli.md) | [MCP server reference](mcp-server.md)
 
-Documented version: **1.2.6**.
+Documented version: **1.2.8**.
 
 ## What it does
 
@@ -22,7 +22,7 @@ Documented version: **1.2.6**.
 
 - **VRML import.** `.wrl`, `.vrml` and gzipped `.wrz` files convert to every mesh format, work with `info`, the desktop preview and thumbnails, and can be reduced with `--decimate`. Until 1.0.27 every VRML conversion failed, even of a file the app had written itself. See [VRML input](#vrml-input).
 - **VRML output states its unit.** A VRML file written by `cadconvert` now has a root `scale 0.001`: its numbers are millimetres and the scale turns them into metres, as the VRML specification requires. A viewer that follows the specification shows the model at its true size, and STEP to VRML to STL keeps its size.
-- **The trial no longer blocks.** After the clean conversions, conversion continues as a trial export; see [Trial and license](#trial-and-license). `batch` no longer exits with a license error.
+- **Trial exports after the free conversions.** Conversion continues as trial exports, 3 a day from the command line, watch folders and MCP server together; see [Trial and license](#trial-and-license).
 - **Unreadable files are errors.** `info` (and the MCP tool `get_file_info`) on a file that is missing, empty, corrupt or not a 3D format now fails with an exit code and a message, instead of printing a table of zeros.
 - **A contradicting `-f` is refused.** `cadconvert convert model.step out.stl -f obj` exits 2 instead of writing OBJ data into a `.stl` file; leave `-f` out to take the format from the extension.
 - **`register` reports failure.** It exits non-zero when the key is rejected (it exited 0 before), and 2 when the key is not shaped like a key.
@@ -52,8 +52,8 @@ Also in 1.0.25:
 The CLI is installed with the desktop app. A default install is per-user, in `%LOCALAPPDATA%\Programs\CadConverter\`, and the installer adds that folder to your user `PATH`. Open a new terminal after installing, then check:
 
 ```powershell
-cadconvert --version    # 1.2.6 or later (prints the build id after a +)
-cadconvert status       # license or trial state, free conversions and trial days left
+cadconvert --version    # 1.2.8 or later (prints the build id after a +)
+cadconvert status       # license or trial state, free conversions and trial exports left today
 cadconvert formats
 ```
 
@@ -68,7 +68,7 @@ If `cadconvert` is not found, or `--version` prints an older number, call the ex
 | `watch <dir> -o <dir>` | Convert new files that appear in a folder |
 | `info <file>` | Format, declared unit, parts, triangles, vertices, bounding box |
 | `formats` | List supported formats (`--input` / `--output` to filter) |
-| `status` | License or trial state: free conversions left, trial days left |
+| `status` | License or trial state: free conversions left, trial exports left today |
 | `register <email> <key>` | Register a license key (exit 0 on success, 2 for a badly shaped key, 6 when the key is rejected) |
 | `serve` | Start the MCP server (stdio) |
 
@@ -81,7 +81,7 @@ Every command (except `catalog` and `serve`) takes `--json`, `--plain`, `--quiet
 
 ## Examples
 
-The examples use the 1.2.6 spellings.
+The examples use the 1.2.8 spellings.
 
 ```powershell
 # STEP to STL at the default (standard) quality
@@ -279,7 +279,7 @@ Exit 2 also covers a badly shaped license key, a `-f` that contradicts the outpu
 ## Trial and license
 
 - **10 free conversions at full quality**, with no end date (plus 10 more after you confirm the newsletter in the app). The count is per computer, never per batch; nothing expires.
-- **After that nothing is blocked.** The CLI, `batch`, `watch` and the MCP server keep converting, as trial exports: STEP, IGES and BREP to a mesh format is meshed at the `draft` quality whatever you chose, and every trial export carries a note in the file where the format has a place for one (all of them except FBX). Conversions that do not mesh a CAD file (mesh to mesh, STEP to IGES) keep their full geometry and carry the note only. There is no watermark.
+- **After that you get trial exports.** The CLI, `batch`, `watch` and the MCP server together write 3 trial exports a day on an unlicensed PC. A file past them is left out, not failed: `trialLeftOut` in the JSON, exit code 4. In a trial export, STEP, IGES and BREP to a mesh format is meshed at the `draft` quality whatever you chose, and every trial export carries a note in the file where the format has a place for one (all of them except FBX). Conversions that do not mesh a CAD file (mesh to mesh, STEP to IGES) keep their full geometry and carry the note only. There is no watermark.
 - `convert` and `batch` print `Buy:` and a link when an output was a trial export; `--json` and the MCP tool return `trialExport: true` and a `buyUrl`.
 - `cadconvert status` shows the free conversions left. In `cadconvert status --json` the `license` object has `state` (`Trial` or `Registered`), `freeFilesRemaining`, `nextOutput` (`clean` or `draft_quality`) and `afterFreeFiles`, the same shape as the other Contenta CLIs; the MCP tool `get_license_status` returns the same object.
 - License: **$179 one-time** for a lifetime license; the [buy page](https://www.contenta-software.com/3dcadconverter/buy.php) also lists a quarterly plan. Registering removes the trial exports.
@@ -287,4 +287,4 @@ Exit 2 also covers a badly shaped license key, a `-f` that contradicts the outpu
 
 ## MCP server
 
-`cadconvert serve` starts an MCP server with 14 tools: `convert_cad`, `batch_convert_cad`, `get_file_info`, `detect_format`, `list_formats`, `get_bom`, `render_model`, `bake_ao`, `bake_environment`, `bake_impostor`, `bake_pbr`, `web_ready_glb`, `get_license_status` and `register_license`, each with a title and read-only, destructive and network hints. See the [MCP reference](mcp-server.md).
+`cadconvert serve` starts an MCP server with 17 tools: `convert_cad`, `batch_convert_cad`, `get_file_info`, `detect_format`, `list_formats`, `get_bom`, `render_model`, `bake_ao`, `bake_environment`, `bake_impostor`, `bake_pbr`, `web_ready_glb`, `print_ready_stl`, `get_step_tree`, `try_sample_part`, `get_license_status` and `register_license`, each with a title and read-only, destructive and network hints. See the [MCP reference](mcp-server.md).

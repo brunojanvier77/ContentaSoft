@@ -4,7 +4,7 @@ Upscale, stabilize, denoise and smooth old or low-quality videos on Windows, and
 
 [Download the free trial](https://www.contenta-software.com/aivideoenhancer/) | [CLI reference](cli.md) | [MCP server reference](mcp-server.md)
 
-Documented version: **2026.7.38**.
+Documented version: **2026.7.40**.
 
 ## What it does
 
@@ -34,7 +34,7 @@ Documented version: **2026.7.38**.
 The CLI is installed with the desktop app. A default install is per-user, in `%LOCALAPPDATA%\Programs\AIVideoEnhancerStudio\`, and the installer adds that folder to your user `PATH`. Open a new terminal after installing, then check:
 
 ```powershell
-aivideoenhancer --version    # 2026.7.38 or later (prints the build id after a +)
+aivideoenhancer --version    # 2026.7.40 or later (prints the build id after a +)
 aivideoenhancer status       # GPU, whether AI upscale can run here, license
 ```
 
@@ -66,7 +66,7 @@ You can also register in the desktop app. The [CLI reference](cli.md) lists ever
 
 ## Examples
 
-The examples use the 2026.7.38 spellings.
+The examples use the 2026.7.40 spellings.
 
 ```powershell
 # 2x upscale with light denoise, H.265 at CRF 18
@@ -223,4 +223,4 @@ Option values are checked before any work starts: an unknown value for `--upscal
 
 ## MCP server
 
-`aivideoenhancer serve` starts an MCP server with 8 tools: `enhance_video`, `get_file_info`, `get_license_status`, `get_status`, `list_formats`, `list_presets`, `register_license` and `rescue_old_tape`, each with a title and read-only, destructive and network hints. `rescue_old_tape` restores a VHS, Video8, Hi8 or MiniDV capture into a free 10-second clip and before/after comparison video on the CPU without using a free export; the legacy alias `analyze_video` is still accepted for `get_file_info`. See the [MCP reference](mcp-server.md).
+`aivideoenhancer serve` starts an MCP server with 9 tools: `enhance_video`, `get_file_info`, `get_license_status`, `get_status`, `list_formats`, `list_presets`, `register_license`, `rescue_old_tape` and `try_video_fix`, each with a title and read-only, destructive and network hints. `rescue_old_tape` restores a VHS, Video8, Hi8 or MiniDV capture into a free 10-second clip and before/after comparison video on the CPU without using a free export; the legacy alias `analyze_video` is still accepted for `get_file_info`. See the [MCP reference](mcp-server.md).

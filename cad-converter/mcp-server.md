@@ -1,8 +1,8 @@
 # 3D CAD Converter: MCP server
 
-`cadconvert serve` exposes 14 tools over the [Model Context Protocol](https://modelcontextprotocol.io/), so an AI agent (Claude Code, Claude Desktop, Cursor, Windsurf, Codex and others) can work on files on your PC.
+`cadconvert serve` exposes 17 tools over the [Model Context Protocol](https://modelcontextprotocol.io/), so an AI agent (Claude Code, Claude Desktop, Cursor, Windsurf, Codex and others) can work on files on your PC.
 
-Generated from `cadconvert catalog`, version 1.2.6. The same reference is on the website: [www.contenta-software.com/3dcadconverter/docs/cli.html](https://www.contenta-software.com/3dcadconverter/docs/cli.html). The command line is documented in [cli.md](cli.md).
+Generated from `cadconvert catalog`, version 1.2.8. The same reference is on the website: [www.contenta-software.com/3dcadconverter/docs/cli.html](https://www.contenta-software.com/3dcadconverter/docs/cli.html). The command line is documented in [cli.md](cli.md).
 
 ## Setup
 
@@ -33,7 +33,7 @@ Pass absolute paths to every tool.
 | Protocol versions | `2025-11-25`, `2025-06-18`, `2025-03-26`, `2024-11-05`. The server answers with the version the client asks for; for any other version it answers `2025-11-25` |
 | Capabilities | `tools` only (no resources or prompts) |
 | Server name | `cad-converter` |
-| Server version | `1.2.6` |
+| Server version | `1.2.8` |
 
 All four ContentaSoft servers run on the same host, which behaves like this:
 
@@ -58,9 +58,12 @@ All four ContentaSoft servers run on the same host, which behaves like this:
 | [`get_bom`](#get_bom) | Get the part list of a STEP assembly | yes | no | yes | no |
 | [`get_file_info`](#get_file_info) | Get 3D file info | yes | no | yes | no |
 | [`get_license_status`](#get_license_status) | Get license and trial status | yes | no | yes | no |
+| [`get_step_tree`](#get_step_tree) | Inspect a STEP assembly tree | yes | no | yes | no |
 | [`list_formats`](#list_formats) | List supported formats | yes | no | yes | no |
+| [`print_ready_stl`](#print_ready_stl) | Make a print-ready STL | no | yes | no | no |
 | [`register_license`](#register_license) | Register a license key | no | no | yes | yes |
 | [`render_model`](#render_model) | Render 3D model thumbnails | yes | no | yes | no |
+| [`try_sample_part`](#try_sample_part) | Try a sample part | no | no | no | no |
 | [`web_ready_glb`](#web_ready_glb) | Make a web-ready GLB | no | yes | no | no |
 
 Destructive: the tool can replace a file that already exists. Network: the tool uses the internet.
@@ -129,7 +132,7 @@ Destructive: the tool can replace a file that already exists. Network: the tool 
 
 ### batch_convert_cad
 
-**Convert a folder of 3D/CAD files.** Convert every 3D file in a folder (STEP, IGES, BREP and the mesh formats convert_cad reads) to one format, with the same options as convert_cad; format, or a preset that names one, is required. Outputs are named after their sources; with recursive, subfolders are mirrored under output_dir. Files already in the target format are left alone when output_dir is the input folder. The result lists every file with its own convert_cad result or error (success false = a failed conversion). A CAD program's own file or a known 3D format no reader opens is listed too, never converted, with success true, skipped true, status Skipped and reason native_cad (nativeFormat names the program: export STEP from it first) or unsupported_format, counted in refused, not in total; other files (PDFs, images) are only counted in ignored. Send a progressToken for progress over the whole folder.
+**Convert a folder of 3D/CAD files.** Convert every 3D file in a folder (STEP, IGES, BREP and the mesh formats convert_cad reads) to one format, with the same options as convert_cad; format, or a preset that names one, is required. Outputs are named after their sources; with recursive, subfolders are mirrored under output_dir. Mesh files convert to STEP too (STL, OBJ or 3MF to STEP), not to IGES or BREP. DXF and DWG need 3D faces: a 2D drawing (lines, arcs, text only) is left out, not failed: listed with success true, skipped true, status Skipped, reason 2d_drawing and the sentence that says what to export, counted in leftOut (not in failed), and it does not change the exit code; a folder with only 2D drawings is an error that says so. Past the trial's daily number a file is left out too, the other kind: reason trial_limit, counted in trialLeftOut (not in failed), exit code 4, error "Left out by the trial's daily number: {n} of {total}", and trialNotice, buyUrl and listPriceUsd say how to buy and unlock. Files already in the target format are left alone when output_dir is the input folder. The result lists every file with its own convert_cad result or error (success false = a failed conversion). A CAD program's own file or a known 3D format no reader opens is listed too, never converted, with success true, skipped true, status Skipped and reason native_cad (nativeFormat names the program: export STEP from it first) or unsupported_format, counted in refused, not in total; other files (PDFs, images) are only counted in ignored. Send a progressToken for progress over the whole folder.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
@@ -140,11 +143,11 @@ Destructive: the tool can replace a file that already exists. Network: the tool 
 | `quality` | string | no | Mesh quality for STEP/IGES/BREP sources: a preset (draft, standard, fine, ultrafine) or a linear deflection in mm ("0.1" = standard; lower = finer, e.g. "0.001"). Default: standard. No effect on mesh sources (STL, OBJ ...): they keep their triangles. |
 | `angular` | number or string | no | Angular deflection in radians for STEP/IGES/BREP sources (0.5 = about 29 degrees; lower = smoother curves). Default: the preset's value (0.5 for standard and for a numeric quality). |
 | `units` | string | no | Target units for conversion. One of: `mm`, `cm`, `in`, `m`, `ft`. |
-| `up_axis` | string | no | Rotate the model so this axis points up: y (game engines, glTF, three.js) or z (CAD, 3D printing). Default: unchanged. A STEP/IGES/BREP re-export cannot be rotated and the result's notes say so. One of: `y`, `z`, `unchanged`. |
+| `up_axis` | string | no | Rotate the model so this axis points up: y (game engines, glTF, three.js) or z (CAD, 3D printing). Default: unchanged, except that a STEP/IGES/BREP source written as glTF/GLB (Y-up by specification) is turned Y-up so it stands upright. Use z or unchanged to keep the CAD axes. A STEP/IGES/BREP re-export cannot be rotated and the result's notes say so. One of: `y`, `z`, `unchanged`. |
 | `decimate` | number or string | no | Reduce mesh sources (STL, OBJ, PLY, glTF, FBX, 3MF ...) to this share of their triangles: 0.25 or "25%" keeps about a quarter. STEP/IGES/BREP sources are tessellated, not reduced - use quality instead; the result's notes say so. |
 | `max_size_mb` | number or string | no | glTF/GLB only: the largest file to write, in MB (5, 0.5, 15; 1 MB = 1,000,000 bytes). A file over it is written again with fewer triangles until it fits, down to 5% of its triangles. The result's withinBudget is true when the written file fits and false when it was written at the smallest size reached and is still over; outputBytes, trianglesBefore and trianglesAfter are what was measured. On a glTF/GLB source with textures ktx2 or webp, the texture size limit is lowered first; with textures kept as they are, they are converted to WebP (then scaled down) before any triangle goes. |
 | `compress` | boolean | no | glTF/GLB only: compress the meshes with meshopt (gltfpack); the file is often 5 to 10 times smaller. The viewer must support EXT_meshopt_compression (three.js, Babylon.js, Blender 3.0+, Unity glTFast). Default: false. |
-| `assembly` | string | no | STEP assemblies: preserve (default) writes one file per top-level body of a STEP that has several (the result's additionalOutputs lists them); merge writes every body into one file. A one-root assembly is one file either way. For glTF/GLB output, merge also joins the meshes into one (node names are not kept), but only together with a web option (textures, lods, quantize, compress_fallback, keep_extras); a plain conversion or compress alone keeps the nodes. One of: `preserve`, `merge`. |
+| `assembly` | string | no | STEP assemblies: preserve (default) writes one file per top-level body of a STEP that has several (the result's additionalOutputs lists them); merge writes every body into one file. A one-root assembly is one file either way, except with parts: one file per placed part at every depth of the assembly, in assembly position, named after the part (a repeated part gets \_1, \_2 ...; the result's output and additionalOutputs list them); a glTF/GLB keeps every part as a named node of one file. For glTF/GLB output, merge also joins the meshes into one (node names are not kept), but only together with a web option (textures, lods, quantize, compress_fallback, keep_extras); a plain conversion or compress alone keeps the nodes. One of: `preserve`, `merge`, `parts`. |
 | `textures` | string | no | glTF/GLB only: keep (default), ktx2 or webp. ktx2 converts every texture to KTX2 (Basis Universal), the one format that stays compressed in GPU memory; the viewer needs a KTX2 transcoder (three.js KTX2Loader, Babylon.js). webp makes the download smaller only. The result's web.texturesConverted and the two estimatedGpuTextureBytes say what changed. One of: `keep`, `ktx2`, `webp`. |
 | `keep_textures` | string | no | glTF/GLB only: all (default, keep every texture), base-color (keep only baseColorTexture and strip normal, metallic-roughness, occlusion, emissive and KHR material texture maps) or none (strip all textures). One of: `all`, `base-color`, `none`. |
 | `texture_mode` | string | no | With textures ktx2: auto (default: ETC1S for colour textures, UASTC for normal and data maps), etc1s (smallest) or uastc (best quality, larger). One of: `auto`, `etc1s`, `uastc`. |
@@ -171,7 +174,7 @@ Destructive: the tool can replace a file that already exists. Network: the tool 
 
 ### convert_cad
 
-**Convert 3D/CAD file.** Convert a 3D CAD file (STEP, IGES) to mesh formats (STL, OBJ, PLY, FBX, glTF, 3MF) or between mesh formats. For every file of a folder, call batch_convert_cad once instead of this tool file by file. Mesh sources include VRML (.wrl, .vrml, gzip .wrz): VRML is read in metres (a 1 m cube is 1000 mm) and Y-up, as the specification says. The result's `notes` list what an option could not do on this route (a STEP source is tessellated, not reduced; a STEP re-export cannot be rotated). For the web and games: textures ktx2, lods and preset web-game optimise a glTF/GLB (a glTF or GLB source keeps its animations and skins); the result's `web` object says what was done. A large assembly can take minutes: send a progressToken to get progress notifications. Calling again with exactly the same arguments within 30 minutes, while the source and the output are unchanged, returns the earlier result without converting again (for a client that gave up waiting).
+**Convert 3D/CAD file.** Convert a 3D CAD file (STEP, IGES) to mesh formats (STL, OBJ, PLY, FBX, glTF, 3MF) or between mesh formats. A mesh converts to STEP too (STL, OBJ or 3MF to STEP, a faceted solid), but not to IGES or BREP. DXF and DWG need 3D faces (3DFACE, polyface or MESH entities): a 2D drawing (lines, arcs, text only) has no 3D model to convert. For every file of a folder, call batch_convert_cad once instead of this tool file by file. Mesh sources include VRML (.wrl, .vrml, gzip .wrz): VRML is read in metres (a 1 m cube is 1000 mm) and Y-up, as the specification says. The result's `notes` list what an option could not do on this route (a STEP source is tessellated, not reduced; a STEP re-export cannot be rotated). For the web and games: textures ktx2, lods and preset web-game optimise a glTF/GLB (a glTF or GLB source keeps its animations and skins); the result's `web` object says what was done. A large assembly can take minutes: send a progressToken to get progress notifications. Calling again with exactly the same arguments within 30 minutes, while the source and the output are unchanged, returns the earlier result without converting again (for a client that gave up waiting).
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
@@ -182,11 +185,11 @@ Destructive: the tool can replace a file that already exists. Network: the tool 
 | `quality` | string | no | Mesh quality for STEP/IGES/BREP sources: a preset (draft, standard, fine, ultrafine) or a linear deflection in mm ("0.1" = standard; lower = finer, e.g. "0.001"). Default: standard. No effect on mesh sources (STL, OBJ ...): they keep their triangles. |
 | `angular` | number or string | no | Angular deflection in radians for STEP/IGES/BREP sources (0.5 = about 29 degrees; lower = smoother curves). Default: the preset's value (0.5 for standard and for a numeric quality). |
 | `units` | string | no | Target units for conversion. One of: `mm`, `cm`, `in`, `m`, `ft`. |
-| `up_axis` | string | no | Rotate the model so this axis points up: y (game engines, glTF, three.js) or z (CAD, 3D printing). Default: unchanged. A STEP/IGES/BREP re-export cannot be rotated and the result's notes say so. One of: `y`, `z`, `unchanged`. |
+| `up_axis` | string | no | Rotate the model so this axis points up: y (game engines, glTF, three.js) or z (CAD, 3D printing). Default: unchanged, except that a STEP/IGES/BREP source written as glTF/GLB (Y-up by specification) is turned Y-up so it stands upright. Use z or unchanged to keep the CAD axes. A STEP/IGES/BREP re-export cannot be rotated and the result's notes say so. One of: `y`, `z`, `unchanged`. |
 | `decimate` | number or string | no | Reduce mesh sources (STL, OBJ, PLY, glTF, FBX, 3MF ...) to this share of their triangles: 0.25 or "25%" keeps about a quarter. STEP/IGES/BREP sources are tessellated, not reduced - use quality instead; the result's notes say so. |
 | `max_size_mb` | number or string | no | glTF/GLB only: the largest file to write, in MB (5, 0.5, 15; 1 MB = 1,000,000 bytes). A file over it is written again with fewer triangles until it fits, down to 5% of its triangles. The result's withinBudget is true when the written file fits and false when it was written at the smallest size reached and is still over; outputBytes, trianglesBefore and trianglesAfter are what was measured. On a glTF/GLB source with textures ktx2 or webp, the texture size limit is lowered first; with textures kept as they are, they are converted to WebP (then scaled down) before any triangle goes. |
 | `compress` | boolean | no | glTF/GLB only: compress the meshes with meshopt (gltfpack); the file is often 5 to 10 times smaller. The viewer must support EXT_meshopt_compression (three.js, Babylon.js, Blender 3.0+, Unity glTFast). Default: false. |
-| `assembly` | string | no | STEP assemblies: preserve (default) writes one file per top-level body of a STEP that has several (the result's additionalOutputs lists them); merge writes every body into one file. A one-root assembly is one file either way. For glTF/GLB output, merge also joins the meshes into one (node names are not kept), but only together with a web option (textures, lods, quantize, compress_fallback, keep_extras); a plain conversion or compress alone keeps the nodes. One of: `preserve`, `merge`. |
+| `assembly` | string | no | STEP assemblies: preserve (default) writes one file per top-level body of a STEP that has several (the result's additionalOutputs lists them); merge writes every body into one file. A one-root assembly is one file either way, except with parts: one file per placed part at every depth of the assembly, in assembly position, named after the part (a repeated part gets \_1, \_2 ...; the result's output and additionalOutputs list them); a glTF/GLB keeps every part as a named node of one file. For glTF/GLB output, merge also joins the meshes into one (node names are not kept), but only together with a web option (textures, lods, quantize, compress_fallback, keep_extras); a plain conversion or compress alone keeps the nodes. One of: `preserve`, `merge`, `parts`. |
 | `textures` | string | no | glTF/GLB only: keep (default), ktx2 or webp. ktx2 converts every texture to KTX2 (Basis Universal), the one format that stays compressed in GPU memory; the viewer needs a KTX2 transcoder (three.js KTX2Loader, Babylon.js). webp makes the download smaller only. The result's web.texturesConverted and the two estimatedGpuTextureBytes say what changed. One of: `keep`, `ktx2`, `webp`. |
 | `keep_textures` | string | no | glTF/GLB only: all (default, keep every texture), base-color (keep only baseColorTexture and strip normal, metallic-roughness, occlusion, emissive and KHR material texture maps) or none (strip all textures). One of: `all`, `base-color`, `none`. |
 | `texture_mode` | string | no | With textures ktx2: auto (default: ETC1S for colour textures, UASTC for normal and data maps), etc1s (smallest) or uastc (best quality, larger). One of: `auto`, `etc1s`, `uastc`. |
@@ -229,7 +232,7 @@ Destructive: the tool can replace a file that already exists. Network: the tool 
 
 ### get_file_info
 
-**Get 3D file info.** Get metadata about a 3D file including format, parts, triangles, vertices, and bounding box; for glTF/GLB also its textures, which extract_textures_dir writes out as PNG/JPEG files. For STEP, hasMaterials and materialCount are the colours a conversion carries; above 10 MB they are checked only with check_colours (else hasMaterials and materialCount are left out and coloursChecked is false). IGES and BREP carry no colours (materialCount 0).
+**Get 3D file info.** Get metadata about a 3D file including format, parts, triangles, vertices, and bounding box; for glTF/GLB also its textures, which extract_textures_dir writes out as PNG/JPEG files. For STEP, hasMaterials and materialCount are the colours a conversion carries; above 10 MB they are checked only with check_colours (else hasMaterials and materialCount are left out and coloursChecked is false). IGES and BREP carry no colours (materialCount 0). For mesh files (STL, OBJ, PLY, 3MF, glTF ...) also the bounding box dimensions and meshHealth, a read-only check: isWatertight, boundaryEdges (open edges), nonManifoldEdges, degenerateTriangles and, for unit-less STL/OBJ/PLY/OFF, a scaleHint (likely_meters_or_inches, likely_oversized); it repairs nothing and uses no trial file.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
@@ -239,15 +242,33 @@ Destructive: the tool can replace a file that already exists. Network: the tool 
 
 ### get_license_status
 
-**Get license and trial status.** Get the license and trial state before converting: registered or trial, free conversions left (freeFilesRemaining), and what exports become after them (afterFreeFiles: draft_quality = Draft tessellation and a trial note in the file). nextOutput says what the next export will be: clean or draft_quality. On a trial, buyUrl is the buy page and listPriceUsd the lifetime licence price in US dollars (a sale on the buy page can be lower); both are null when registered. After buying, call register_license with the purchase email and licence key so the next export is clean.
+**Get license and trial status.** Get the license and trial state before converting: registered or trial, free conversions left (freeFilesRemaining), and what exports become after them (afterFreeFiles: draft_quality = Draft tessellation and a trial note in the file). nextOutput gives the quality: clean or draft_quality. On a trial, trialExportsLeftToday counts the remaining exports after the free conversions (3 per local day across the command line, watch folders and AI assistants). If both counts are zero, the next file is left out. On a trial, buyUrl is the buy page and listPriceUsd the lifetime licence price in US dollars (a sale on the buy page can be lower); both are null when registered. After buying, call register_license with the purchase email and licence key so the next export is clean.
 
 No parameters.
+
+### get_step_tree
+
+**Inspect a STEP assembly tree.** Find which subassembly contains each STEP component. Each placement has a zero-based index, parentIndex (-1 for roots), name, leaf flag, numeric occurrencePath and readable assemblyPath. Repeated names stay separate. No export or trial charge.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `input_path` | string | yes | Absolute path to the STEP file (.step or .stp). |
 
 ### list_formats
 
 **List supported formats.** List all supported 3D file formats with import/export capabilities.
 
 No parameters.
+
+### print_ready_stl
+
+**Make a print-ready STL.** Make a STEP, IGES, BREP or mesh file ready to 3D print, in one call: use this when someone wants to 3D print a file. Writes a binary STL in millimetres at the mesh quality for the printer (fdm or resin), then reports from the written STL its size in mm, triangle count, file size and whether it is watertight (or how many open edges it has), warns when the size suggests wrong units, and draws an iso picture of the part (a PNG beside the STL) to show the person. Uses one trial file, as convert_cad.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `input_path` | string | yes | Absolute path to the file to print (STEP, IGES, BREP, STL, OBJ, 3MF, glTF/GLB, FBX ...) |
+| `output_path` | string | no | Absolute path of the STL to write (.stl). Default: the source's folder and name with .stl; an existing file is kept and the new one is written as name (1).stl. |
+| `printer` | string | no | fdm (filament, default): standard mesh quality. resin (SLA/MSLA): fine mesh quality, a larger file. Sets the quality of STEP, IGES and BREP sources; a mesh source keeps its own triangles. One of: `fdm`, `resin`. |
 
 ### register_license
 
@@ -268,6 +289,14 @@ No parameters.
 | `output_path` | string | yes | Absolute PNG path; with several views each gets -\<view\> before .png; an existing folder gets \<model\>-\<view\>.png. |
 | `views` | array of string | no | Views to draw (default front, side, top, iso). |
 | `size` | integer | no | Width and height in pixels (default 512). Range: 64 to 4096. |
+
+### try_sample_part
+
+**Try a sample part.** Converts a small sample part that comes with the app (sample-part.step, a 10 mm STEP cube) to a compressed GLB under 1 MB, to show a real STEP-to-GLB conversion. Needs no file from the user. It counts as one free conversion, like any other conversion. It writes the GLB and says where (output) and how big it is (outputBytes). To convert the user's own file, call web_ready_glb with input_path set to the absolute path of that file.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `output_dir` | string | no | Absolute path of the folder to write the GLB in. Default: the app's sample folder. An existing file of the same name is kept and the GLB gets a new name. |
 
 ### web_ready_glb
 

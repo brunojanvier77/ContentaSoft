@@ -2,7 +2,7 @@
 
 `videorecompress` is the command line of VideoRecompress Studio. It is installed with the desktop app, in `%LOCALAPPDATA%\Programs\VideoRecompressStudio\`, and the installer adds that folder to your user `PATH`.
 
-Generated from `videorecompress catalog`, version 2026.2.42. The same reference is on the website: [www.contenta-software.com/videorecompress/docs/cli.html](https://www.contenta-software.com/videorecompress/docs/cli.html).
+Generated from `videorecompress catalog`, version 2026.2.44. The same reference is on the website: [www.contenta-software.com/videorecompress/docs/cli.html](https://www.contenta-software.com/videorecompress/docs/cli.html).
 
 ```powershell
 videorecompress <command> [arguments] [options]
@@ -79,6 +79,7 @@ Trial keys, present only when they apply:
 | `trialNotice` | one sentence about the trial, for the user |
 | `freeFilesRemaining` | free full-quality files left on this computer |
 | `buyUrl` | where to buy a licence |
+| `listPriceUsd` |  |
 
 With `--json --progress` a long command first prints one progress line per finished item (NDJSON), then the result object last. A script that wants only the result skips the lines that start with `{"type":"progress"`. Progress keys:
 
@@ -125,6 +126,7 @@ videorecompress batch <input-dir> [options]
 | `--container` | string | Container format: mp4, mkv, webm. |
 | `--width` | integer | Target width (0 = keep original). |
 | `--height` | integer | Target height (0 = keep original). |
+| `--max-size` | number | Fit every output under this many MB (two-pass; lower resolution when needed). |
 | `--denoise` | string | Denoise: off, light, medium, strong. |
 | `--deinterlace` | string | Deinterlace: off, yadif, yadif-bob. |
 | `--watermark-text` | string | Apply a text watermark. |
@@ -143,6 +145,7 @@ videorecompress batch <input-dir> [options]
 | `--skip-existing` | boolean | Skip a file whose output already exists, so a re-run only does what is missing. |
 | `--profile` | string | Load settings from a JSON profile file. |
 | `--measure-quality` | boolean | Measure SSIM/VMAF quality after encoding. |
+| `--same-quality` | boolean | Test short samples with VMAF and pick the smallest quality setting that still looks the same (target VMAF 95). |
 
 Output options: `--json`, `--plain`, `--quiet`, `--verbose`, `--progress`.
 
@@ -250,6 +253,7 @@ videorecompress profile save <file> [options]
 | `--container` | string | Container format: mp4, mkv, webm. |
 | `--width` | integer | Target width (0 = keep original). |
 | `--height` | integer | Target height (0 = keep original). |
+| `--max-size` | number | Fit every output under this many MB (two-pass; lower resolution when needed). |
 | `--denoise` | string | Denoise: off, light, medium, strong. |
 | `--deinterlace` | string | Deinterlace: off, yadif, yadif-bob. |
 | `--watermark-text` | string | Apply a text watermark. |
@@ -268,6 +272,7 @@ videorecompress profile save <file> [options]
 | `--skip-existing` | boolean | Skip a file whose output already exists, so a re-run only does what is missing. |
 | `--profile` | string | Load settings from a JSON profile file. |
 | `--measure-quality` | boolean | Measure SSIM/VMAF quality after encoding. |
+| `--same-quality` | boolean | Test short samples with VMAF and pick the smallest quality setting that still looks the same (target VMAF 95). |
 
 Output options: `--json`, `--plain`, `--quiet`, `--verbose`, `--progress`.
 
@@ -314,6 +319,7 @@ videorecompress recompress <input> [options]
 | `--container` | string | Container format: mp4, mkv, webm. |
 | `--width` | integer | Target width (0 = keep original). |
 | `--height` | integer | Target height (0 = keep original). |
+| `--max-size` | number | Fit every output under this many MB (two-pass; lower resolution when needed). |
 | `--denoise` | string | Denoise: off, light, medium, strong. |
 | `--deinterlace` | string | Deinterlace: off, yadif, yadif-bob. |
 | `--watermark-text` | string | Apply a text watermark. |
@@ -332,6 +338,7 @@ videorecompress recompress <input> [options]
 | `--skip-existing` | boolean | Skip a file whose output already exists, so a re-run only does what is missing. |
 | `--profile` | string | Load settings from a JSON profile file. |
 | `--measure-quality` | boolean | Measure SSIM/VMAF quality after encoding. |
+| `--same-quality` | boolean | Test short samples with VMAF and pick the smallest quality setting that still looks the same (target VMAF 95). |
 
 Output options: `--json`, `--plain`, `--quiet`, `--verbose`, `--progress`.
 

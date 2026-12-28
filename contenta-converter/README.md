@@ -4,7 +4,7 @@ Convert, resize, watermark and tag thousands of photos from the command line on 
 
 [Download the free trial](https://www.contenta-converter.com) | [CLI reference](cli.md) | [MCP server reference](mcp-server.md)
 
-Documented version: **9.3.5**.
+Documented version: **9.3.8**.
 
 Before a large conversion, try the [report archive checks](archive-tests.md) or [image batch tests](image-batch-tests.md).
 
@@ -27,7 +27,7 @@ Before a large conversion, try the [report archive checks](archive-tests.md) or 
 The CLI is installed with the desktop app. A default install is per-user, in `%LOCALAPPDATA%\Programs\ContentaConverter\`, and the installer adds that folder to your user `PATH`. Open a new terminal after installing, then check:
 
 ```powershell
-contenta --version    # 9.3.5 or later (prints the build id after a +)
+contenta --version    # 9.3.8 or later (prints the build id after a +)
 contenta status       # version, license state, clean outputs left and bundled tools
 ```
 

@@ -4,7 +4,7 @@ Shrink phone, camera, drone and screen-recording videos by re-encoding them to H
 
 [Download the free trial](https://www.contenta-software.com/videorecompress/) | [CLI reference](cli.md) | [MCP server reference](mcp-server.md)
 
-Documented version: **2026.2.42**.
+Documented version: **2026.2.44**.
 
 ## What it does
 
@@ -20,7 +20,7 @@ Documented version: **2026.2.42**.
 The CLI is installed with the desktop app. A default install is per-user, in `%LOCALAPPDATA%\Programs\VideoRecompressStudio\`, and the installer adds that folder to your user `PATH`. Open a new terminal after installing, then check:
 
 ```powershell
-videorecompress --version    # 2026.2.42 or later (prints the build id after a +)
+videorecompress --version    # 2026.2.44 or later (prints the build id after a +)
 videorecompress status       # license, clean files left, bundled tools, GPU encoders
 ```
 
@@ -47,7 +47,7 @@ Options available on every command (except `catalog` and `serve`): `--json` (one
 
 ## Examples
 
-The examples use the 2026.2.42 spellings.
+The examples use the 2026.2.44 spellings.
 
 ```powershell
 # What is in the file?
