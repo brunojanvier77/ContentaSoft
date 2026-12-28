@@ -1,6 +1,6 @@
 # ContentaSoft
 
-Command-line tools and MCP servers for four Windows desktop apps that process images, video and 3D files on your own PC. Conversion, compression, enhancement and CAD work run offline and locally with zero uploads (GDPR-friendly; the only network actions are optional license registration and Contenta Converter's opt-in Gemini `ai-transform`).
+Command-line tools and MCP servers for four Windows desktop apps that process images, video and 3D files on your own PC. Conversion, compression, enhancement and CAD work run on your PC, and your files are not uploaded; the one exception is Contenta Converter's optional `ai-transform`, which sends the image you choose to Google Gemini. The apps go online for license registration, and they send usage statistics and crash reports to ContentaSoft, never your files; Settings, Privacy turns those off.
 
 | Product | CLI | MCP tools | What you get |
 |---------|-----|-----------|--------------|
@@ -100,7 +100,7 @@ Copy-Item -Recurse $env:TEMP\ContentaSoft\skills\* $env:USERPROFILE\.claude\skil
 
 | Skill | Covers |
 |-------|--------|
-| [contenta-image-processing](skills/contenta-image-processing/SKILL.md) | Offline zero-upload conversion (incl. RAW, QRP, ITHMB, PCD, PDN, MrSID, DjVu, EMF/WMF), marketplace and social sizes, watermark, metadata, icon sets, PDF albums and merges, slideshows |
+| [contenta-image-processing](skills/contenta-image-processing/SKILL.md) | Conversion on your own PC (incl. RAW, QRP, ITHMB, PCD, PDN, MrSID, DjVu, EMF/WMF), marketplace and social sizes, watermark, metadata, icon sets, PDF albums and merges, slideshows |
 | [contenta-video](skills/contenta-video/SKILL.md) | H.265/AV1/VP9 compression, presets, batch, watch folders |
 | [contenta-video-enhancer](skills/contenta-video-enhancer/SKILL.md) | Upscaling, interpolation, stabilization, denoise, `rescue_old_tape`, ProRes/DNxHR NLE handoff, still frames, highlight reels |
 | [contenta-cad](skills/contenta-cad/SKILL.md) | STEP/IGES to mesh, `web_ready_glb`, mesh quality, units, repair, batch |

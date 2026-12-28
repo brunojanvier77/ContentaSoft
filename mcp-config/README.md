@@ -51,7 +51,7 @@ The four servers run on one shared host, so they behave the same way in any clie
 - **stdout is JSON-RPC only;** logs go to stderr.
 - **`ping` is answered while a tool runs,** and **`notifications/cancelled` stops a running call** (the call then gets no reply, as the specification says).
 - **Tool calls run one at a time,** in the order they arrive.
-- **Every tool has a title and annotations,** so a client can ask before it runs a tool that writes files or calls the network. Only Contenta Converter's `ai_transform` uses the network (Google Gemini).
+- **Every tool has a title and annotations,** so a client can ask before it runs a tool that writes files or calls the network. Contenta Converter's `ai_transform` sends the image to Google Gemini, and `register_license` checks the license online. The apps also send usage statistics and crash reports, never your files; Settings, Privacy turns those off.
 - **Tools only:** no resources and no prompts.
 
 Per-tool titles and hints are in each server's reference page ([Contenta Converter](../contenta-converter/mcp-server.md#tool-annotations), [VideoRecompress Studio](../videorecompress/mcp-server.md#tool-annotations), [AI Video Enhancer Studio](../ai-video-enhancer/mcp-server.md#tool-annotations), [3D CAD Converter](../cad-converter/mcp-server.md#tool-annotations)).
