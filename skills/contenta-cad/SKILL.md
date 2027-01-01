@@ -6,7 +6,7 @@ allowed-tools: Bash
 
 # 3D CAD Converter
 
-Use the `cadconvert` CLI (3D CAD Converter 1.2.8, Windows; earlier builds 1.0.35+ support the core CLI options, while `web_ready_glb` and `--lod-textures` need 1.2.6+). Default per-user install: `%LOCALAPPDATA%\Programs\CadConverter\cadconvert.exe`, on the user PATH. Check with `cadconvert --version` (it prints the build id after a `+`). Full reference: https://github.com/brunojanvier77/ContentaSoft/blob/main/cad-converter/cli.md
+Use the `cadconvert` CLI (3D CAD Converter 1.2.11, Windows; earlier builds 1.0.35+ support the core CLI options, while `web_ready_glb` and `--lod-textures` need 1.2.6+). Default per-user install: `%LOCALAPPDATA%\Programs\CadConverter\cadconvert.exe`, on the user PATH. Check with `cadconvert --version` (it prints the build id after a `+`). Full reference: https://github.com/brunojanvier77/ContentaSoft/blob/main/cad-converter/cli.md
 
 Every command accepts `--json` (one JSON object on stdout), `--plain`, `--quiet`, `-v/--verbose` and `--progress`. A conversion that writes several part files lists the extra ones in `additionalOutputs`; side files such as `.bin` or `.mtl` are not listed. When stdout is not a terminal (or with `--plain`) the text output is plain `Key: Value` lines and ASCII tables, and every number uses a `.` decimal point with no thousands separator.
 
@@ -40,6 +40,10 @@ cadconvert register <email> <key>
 - `-f` on `convert` defaults to the output extension; `batch` and `watch` default to `stl`. A `-f` that contradicts the output extension exits 2 (leave `-f` out to take it from the extension).
 - `batch` and `watch` are recursive by default (`-r false` for the folder itself only); `-w` defaults to the number of processors. `watch` writes a renamed copy rather than overwriting an existing output. `--overwrite` replaces existing outputs; `--skip-existing` leaves them alone, so a re-run converts only what is missing.
 - `--profile file.json` starts from a profile saved by the desktop app; command-line options override it.
+
+## Exporting a mesh to STEP
+
+For STL to STEP, each triangle becomes a flat face in an AP214 model. Keep the original CAD file if you need the exact curves or the feature history.
 
 ## Mesh quality (STEP/IGES/BREP sources only)
 

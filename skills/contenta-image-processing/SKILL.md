@@ -6,7 +6,7 @@ allowed-tools: Bash
 
 # Contenta Photo Converter (image processing)
 
-Use the `contenta` CLI (Contenta Photo Converter 9.3.8, Windows; `--max-bytes`, `run`, `check --no-text` and the alpha fields of `info` need 9.2.0+). Default per-user install: `%LOCALAPPDATA%\Programs\ContentaConverter\contenta.exe`, on the user PATH. Check with `contenta --version` (it prints the build id after a `+`). Full reference: https://github.com/brunojanvier77/ContentaSoft/blob/main/contenta-converter/cli.md
+Use the `contenta` CLI (Contenta Photo Converter 9.3.10, Windows; `--max-bytes`, `run`, `check --no-text` and the alpha fields of `info` need 9.2.0+). Default per-user install: `%LOCALAPPDATA%\Programs\ContentaConverter\contenta.exe`, on the user PATH. Check with `contenta --version` (it prints the build id after a `+`). Full reference: https://github.com/brunojanvier77/ContentaSoft/blob/main/contenta-converter/cli.md
 
 **Privacy:** conversion, batch processing, metadata edits, PDF/TIFF splitting, and `check --no-text` (Windows OCR) all run on the user's PC, and the images are not uploaded. License registration (`register` / `register_license`) goes online. The app also sends usage statistics and crash reports to ContentaSoft, never the files themselves; Settings, Privacy turns them off. Opt-in `ai-transform` / `ai_transform` sends the image to Google and requires the user's own `GEMINI_API_KEY`.
 
@@ -31,7 +31,7 @@ contenta run job.json [--input-dir D] [--output-dir D] [--dry-run] [--skip-exist
 contenta check --no-text <files|dirs> [--min-chars 3] [--lang en-US]   # lettering in pictures (Windows OCR, local); exit 4 = text found
 contenta effects --json                         # 51 effects with parameters
 contenta formats --json [--input|--output]      # 102 input / 28 output extensions
-contenta pdf-album <files>... --output album.pdf [--photos-per-page N] [--page-size A4|Letter|Legal] [--embed-quality 1-100] [--background-image img --background-mode stretch|center|tile]
+contenta pdf-album <files>... --output album.pdf [--photos-per-page N] [--page-size A4|Letter|Legal] [--embed-quality 1-100] [--max-bytes 5000000] [--background-image img --background-mode stretch|center|tile]
 contenta pdf-merge <files>... --output merged.pdf
 contenta slideshow <files>... --output reel.mp4 [--template T] [--audio music.mp3] [--duration ms] [--ken-burns M]
 contenta ai-transform <input> --prompt "..." [--output path]   # needs GEMINI_API_KEY
@@ -52,6 +52,7 @@ contenta register <email> <key>
 - `--watermark "text" --watermark-position 0-8 (8 = bottom-right) --watermark-opacity 0-100`
 - Metadata: `--copyright --creator --title --description --keywords "a,b" --rights --creator-city --creator-country --creator-email --creator-url --gps "lat,lon" --datetime ISO8601`. Kept in WebP, HEIC and AVIF too (as XMP, since they have no IPTC block).
 - Multi-size: `--sizes 16,32,48` or `--sizes 1x,2x,3x --base-size 512`, `--size-preset favicon|appicon|srcset`. Writes one file per size (`logo-16.ico`, `logo-32.ico`, ...), not one multi-resolution ICO. `1600w` / `900h` set one edge; `=suffix` names that size: `--sizes 1600w=,480w=-480` writes `photo.webp` and `photo-480.webp`.
+- For `pdf-album`, `--max-bytes 5000000` sets a five-million-byte budget for the entire PDF. The converter may resize and recompress JPEGs to fit.
 - `--max-bytes 350KB` (or `1.5MB`, `200000`): a size budget per file. With jpg, webp, avif, heic or jxl the highest quality up to `-q` that fits is written; `--json` reports `quality` and `budgetMet`. A file that does not fit even at quality 5 is kept (smallest found), with a warning and exit 4.
 - RAW: `--white-balance camera|auto|manual`, `--color-temperature K`, `--denoising`, `--sharpness-boost` (on by default for RAW input, as in the app; `--sharpness-boost false` turns it off), `--color-boost`, `--contrast-boost`, `--exposure EV`
 - RAW highlights and exposure: `--raw-highlights clip|unclip|blend|rebuild[:3-9]` (default clip; unclip and rebuild come out darker, so raise `--exposure`), `--raw-exposure-mode shift|gain` (shift, the default, applies the exposure to the RAW data like the camera; gain is a brightness multiplier after development), `--raw-protect-highlights` (a positive exposure in shift mode without blown highlights), `--raw-auto-bright auto|on|off` (auto: on for camera-maker RAW, off for DNG files that carry their own rendering)

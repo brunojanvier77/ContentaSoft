@@ -6,7 +6,7 @@ allowed-tools: Bash
 
 # VideoRecompress Studio (video compression)
 
-Use the `videorecompress` CLI (VideoRecompress Studio 2026.2.26+, Windows; `--loudness` and the `youtube_shorts`, `web_mp4` and `web_av1_webm` presets need 2026.2.33+; `info --qa` needs 2026.2.34+). Default per-user install: `%LOCALAPPDATA%\Programs\VideoRecompressStudio\videorecompress.exe`, on the user PATH. Check with `videorecompress --version` (it prints the build id after a `+`). Full reference: https://github.com/brunojanvier77/ContentaSoft/blob/main/videorecompress/cli.md
+Use the `videorecompress` CLI (VideoRecompress Studio 2026.2.46, Windows; `--loudness` and the `youtube_shorts`, `web_mp4` and `web_av1_webm` presets need 2026.2.33+; `info --qa` needs 2026.2.34+). Default per-user install: `%LOCALAPPDATA%\Programs\VideoRecompressStudio\videorecompress.exe`, on the user PATH. Check with `videorecompress --version` (it prints the build id after a `+`). Full reference: https://github.com/brunojanvier77/ContentaSoft/blob/main/videorecompress/cli.md
 
 Relative and full paths both work for inputs, `--output`, `--profile` and watermark images.
 
@@ -14,6 +14,7 @@ Every command accepts `--json` (one JSON object on stdout, logs on stderr), `--p
 
 ## Running commands
 
+- With `batch_recompress`, use `same_quality: true` to test short samples against a target VMAF score of 95 before processing the folder.
 - **MCP first:** when this app's MCP tools are connected (`recompress_video`, `batch_recompress`, `get_file_info` ...), use them for what they cover and the command line for the rest. They take paths and options as named fields, so there is no quoting or wildcard to get wrong. Give them full paths.
 - **One command per call:** run one `videorecompress` command at a time, with no `cd`, `&&`, `;`, pipes, loops, variables or `$(...)`. Anything else on the line can stop the run to ask the user for approval, and the CLI already handles folders and reports its results (below).
 - **Let the CLI do the folder work:** `videorecompress batch <folder>` compresses a folder and its subfolders (`--include "*.mp4"` picks the files, `--skip-existing` makes a re-run do only what is missing), and `recompress` and `batch` create a missing `--output` folder.

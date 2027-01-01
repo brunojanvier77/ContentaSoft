@@ -2,7 +2,7 @@
 
 `aivideoenhancer` is the command line of AI Video Enhancer Studio. It is installed with the desktop app, in `%LOCALAPPDATA%\Programs\AIVideoEnhancerStudio\`, and the installer adds that folder to your user `PATH`.
 
-Generated from `aivideoenhancer catalog`, version 2026.7.40. The same reference is on the website: [www.contenta-software.com/aivideoenhancer/docs/cli.html](https://www.contenta-software.com/aivideoenhancer/docs/cli.html).
+Generated from `aivideoenhancer catalog`, version 2026.7.41. The same reference is on the website: [www.contenta-software.com/aivideoenhancer/docs/cli.html](https://www.contenta-software.com/aivideoenhancer/docs/cli.html).
 
 ```powershell
 aivideoenhancer <command> [arguments] [options]
@@ -225,10 +225,12 @@ aivideoenhancer extract-frames <input> --output <output> [options]
 
 | Argument | Description |
 |---|---|
-| `<input>` | Input video file or directory. |
+| `<input>` | Input video file, directory or YouTube link with --youtube. |
 
 | Option | Type | Description |
 |---|---|---|
+| `--youtube` | boolean | Save a silent MP4 (up to 1080p) from one public YouTube link you have permission to download, then extract frames. |
+| `--youtube-previews` | boolean | Save public YouTube storyboard sheets and a time/rectangle CSV instead of video or exact frames. |
 | `--output` | string, required | Output root directory (per-video subfolders created). |
 | `--preset` | string | Sampling preset: storyboard\|thumbnails\|social\|scenes\|custom (scenes = one frame per detected scene change). |
 | `--count` | integer | Evenly spaced frame count (implies custom even strategy); with --preset scenes it caps the top-N scenes by score. |

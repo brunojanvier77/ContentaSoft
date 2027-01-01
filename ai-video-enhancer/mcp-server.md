@@ -2,7 +2,7 @@
 
 `aivideoenhancer serve` exposes 9 tools over the [Model Context Protocol](https://modelcontextprotocol.io/), so an AI agent (Claude Code, Claude Desktop, Cursor, Windsurf, Codex and others) can work on files on your PC.
 
-Generated from `aivideoenhancer catalog`, version 2026.7.40. The same reference is on the website: [www.contenta-software.com/aivideoenhancer/docs/cli.html](https://www.contenta-software.com/aivideoenhancer/docs/cli.html). The command line is documented in [cli.md](cli.md).
+Generated from `aivideoenhancer catalog`, version 2026.7.41. The same reference is on the website: [www.contenta-software.com/aivideoenhancer/docs/cli.html](https://www.contenta-software.com/aivideoenhancer/docs/cli.html). The command line is documented in [cli.md](cli.md).
 
 ## Setup
 
@@ -33,7 +33,7 @@ Pass absolute paths to every tool.
 | Protocol versions | `2025-11-25`, `2025-06-18`, `2025-03-26`, `2024-11-05`. The server answers with the version the client asks for; for any other version it answers `2025-11-25` |
 | Capabilities | `tools` only (no resources or prompts) |
 | Server name | `ai-video-enhancer` |
-| Server version | `2026.7.40` |
+| Server version | `2026.7.41` |
 
 All four ContentaSoft servers run on the same host, which behaves like this:
 
@@ -70,7 +70,7 @@ Destructive: the tool can replace a file that already exists. Network: the tool 
 |---|---|---|---|
 | `input_path` | string | yes | Absolute path to the input video file. |
 | `output_path` | string | no | Output file path (ending .mp4, .mov or .mkv) or output directory; a relative path is resolved from the server's working directory (default: same directory as input). |
-| `preset` | string | no | Preset ID: tape_restoration (VHS, Video8, Hi8 and MiniDV captures: full-motion deinterlace to 50p/59.94p, colour noise and hum removal, square-pixel 4:3; CPU only, no graphics card needed), old_video_restoration, surveillance_enhancement, content_creation, drone_action_cam, animation_anime, video_archival, enhance_cleanup, smooth_motion. list_presets says what each one needs from the PC. |
+| `preset` | string | no | Preset ID: tape_restoration, old_video_restoration, surveillance_enhancement, content_creation, drone_action_cam, animation_anime, video_archival, enhance_cleanup, smooth_motion, stabilize_handheld, denoise_low_light, deinterlace_camcorder, editing_master_prores, smooth_motion_60. tape_restoration restores VHS, Video8, Hi8 and MiniDV captures (full-motion deinterlace to 50p/59.94p, colour noise and hum removal, square-pixel 4:3, CPU only, no graphics card needed). list_presets says what each one needs from the PC. |
 | `upscale` | string | no | Upscale mode: off, enhance (same-resolution cleanup), x2, x3, x4. One of: `off`, `enhance`, `x2`, `x3`, `x4`. |
 | `upscale_engine` | string | no | What upscales x2, x3, x4: auto (default: NVIDIA RTX Video Super Resolution where it can run, otherwise the standard upscaler), rtx, standard (Lanczos resize + sharpening on the CPU, not AI; any PC). The result carries upscaleEngine. One of: `auto`, `rtx`, `standard`. |
 | `denoise` | string | no | Denoise level: off, light, medium, strong. One of: `off`, `light`, `medium`, `strong`. |
@@ -157,7 +157,7 @@ No parameters.
 
 ### try_video_fix
 
-**Try a video fix.** Fix a video that is shaky, noisy (grainy), soft (blurry, low resolution) or choppy (stuttering, low frame rate), and show a free 10-second before/after first. Use it when a person says "my video is shaky", "grainy", "blurry" or "choppy", or asks to fix or improve a video. Pass problem when the person names it; without it the tool decides from the file (tape or interlaced capture, low frame rate, small picture) and says why, or says honestly that the file shows nothing it can pick on its own. Every fix runs on any PC (no NVIDIA RTX card needed). It writes a 10-second clip (clipPath) and a before/after video (comparePaths); it does not use a free export. The answer gives fix, why and fullVideoCall: the exact enhance_video call for the whole video.
+**Try a video fix.** Fix a video that is shaky, noisy (grainy), soft (blurry, low resolution) or choppy (stuttering, low frame rate), and show a free 10-second before/after first. Use it when a person says "my video is shaky", "grainy", "blurry" or "choppy", or asks to fix or improve a video. Pass problem when the person names it; without it the tool decides from the file (tape or interlaced capture, low frame rate, small picture) and says why, or says honestly that the file shows nothing it can pick on its own. Every fix runs on any PC (no NVIDIA RTX card needed). If neither motion target can raise the frame rate, it offers other fixes instead. A preview writes a 10-second clip (clipPath) and a before/after video (comparePaths); it does not use a free export. The answer gives fix, why and fullVideoCall: the exact enhance_video call for the whole video.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|

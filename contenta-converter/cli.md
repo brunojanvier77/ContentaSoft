@@ -2,7 +2,7 @@
 
 `contenta` is the command line of Contenta Photo Converter. It is installed with the desktop app, in `%LOCALAPPDATA%\Programs\ContentaConverter\`, and the installer adds that folder to your user `PATH`.
 
-Generated from `contenta catalog`, version 9.3.8. The same reference is on the website: [www.contenta-converter.com/docs/cli.html](https://www.contenta-converter.com/docs/cli.html).
+Generated from `contenta catalog`, version 9.3.10. The same reference is on the website: [www.contenta-converter.com/docs/cli.html](https://www.contenta-converter.com/docs/cli.html).
 
 ```powershell
 contenta <command> [arguments] [options]
@@ -405,7 +405,8 @@ contenta pdf-album <files>... [options]
 | `--title-page-mode` | string | Title page image mode: stretch, center, tile. |
 | `--show-filenames` | boolean | Show filenames below photos. |
 | `--show-filenames-color` | string | Filename label color (hex, e.g., #FFFFFFFF). |
-| `--embed-quality` | integer | JPEG quality 1-100 for non-JPEG inputs (PNG, TIFF, RAW...); JPEG inputs are embedded unchanged. |
+| `--embed-quality` | integer | JPEG quality 1-100 for non-JPEG inputs (PNG, TIFF, RAW...); JPEG inputs are unchanged unless needed for --max-bytes. |
+| `--max-bytes` | integer | Maximum complete PDF size in bytes (5000000 for Mail). May resize and recompress JPEGs. |
 
 Output options: `--json`, `--plain`, `--quiet`, `--verbose`, `--progress`.
 

@@ -2,7 +2,7 @@
 
 `contenta serve` exposes 16 tools over the [Model Context Protocol](https://modelcontextprotocol.io/), so an AI agent (Claude Code, Claude Desktop, Cursor, Windsurf, Codex and others) can work on files on your PC.
 
-Generated from `contenta catalog`, version 9.3.8. The same reference is on the website: [www.contenta-converter.com/docs/cli.html](https://www.contenta-converter.com/docs/cli.html). The command line is documented in [cli.md](cli.md).
+Generated from `contenta catalog`, version 9.3.10. The same reference is on the website: [www.contenta-converter.com/docs/cli.html](https://www.contenta-converter.com/docs/cli.html). The command line is documented in [cli.md](cli.md).
 
 ## Setup
 
@@ -33,7 +33,7 @@ Pass absolute paths to every tool.
 | Protocol versions | `2025-11-25`, `2025-06-18`, `2025-03-26`, `2024-11-05`. The server answers with the version the client asks for; for any other version it answers `2025-11-25` |
 | Capabilities | `tools` only (no resources or prompts) |
 | Server name | `contenta-photo-converter` |
-| Server version | `9.3.8` |
+| Server version | `9.3.10` |
 
 All four ContentaSoft servers run on the same host, which behaves like this:
 
@@ -195,7 +195,8 @@ Destructive: the tool can replace a file that already exists. Network: the tool 
 | `photos_per_page` | integer | no | Photos per page: 1, 2, 4, 6, 8, 10, 12, 16, 24, 48 (default: 4). |
 | `page_size` | string | no | Page size: A4, Letter, Legal (default: A4). |
 | `orientation` | string | no | Orientation: Auto, Portrait, Landscape (default: Auto). |
-| `embed_quality` | integer | no | JPEG quality for non-JPEG inputs; JPEG inputs are embedded unchanged (default: 85). Range: 1 to 100. |
+| `max_bytes` | integer | no | Maximum complete PDF size in bytes (5000000 for Mail). May resize and recompress JPEGs. Minimum: 1. |
+| `embed_quality` | integer | no | JPEG quality for non-JPEG inputs; JPEG inputs are unchanged unless needed for max_bytes (default: 85). Range: 1 to 100. |
 
 ### create_slideshow
 
