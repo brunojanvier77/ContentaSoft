@@ -1,16 +1,16 @@
 ---
 name: contenta-image-processing
-description: Convert, resize, watermark and tag images on the user's own PC with the Contenta Converter CLI (contenta) and MCP server. Use when the user asks to convert image formats (including camera RAW, HEIC, AVIF, JPEG XL, PSD, PDF, and legacy/archive/GIS formats such as .qrp, .ithmb, .pcd, .pdn, .sid, .djvu, .emf/.wmf), resize photos for marketplaces or social media, apply effects, add a text watermark, write metadata, export icon sizes, build a PDF album, merge PDFs, split a multi-page PDF or TIFF into page images, make a photo slideshow video, or watch a folder. Windows 10/11 only (no Mac or Linux version).
+description: Convert, resize, watermark and tag images on the user's own PC with the Contenta Photo Converter CLI (contenta) and MCP server. Use when the user asks to convert image formats (including camera RAW, HEIC, AVIF, JPEG XL, PSD, PDF, and legacy/archive/GIS formats such as .qrp, .ithmb, .pcd, .pdn, .sid, .djvu, .emf/.wmf), resize photos for marketplaces or social media, apply effects, add a text watermark, write metadata, export icon sizes, build a PDF album, merge PDFs, split a multi-page PDF or TIFF into page images, make a photo slideshow video, or watch a folder. Windows 10/11 only (no Mac or Linux version).
 allowed-tools: Bash
 ---
 
-# Contenta Converter (image processing)
+# Contenta Photo Converter (image processing)
 
-Use the `contenta` CLI (Contenta Converter 9.3.8, Windows; `--max-bytes`, `run`, `check --no-text` and the alpha fields of `info` need 9.2.0+). Default per-user install: `%LOCALAPPDATA%\Programs\ContentaConverter\contenta.exe`, on the user PATH. Check with `contenta --version` (it prints the build id after a `+`). Full reference: https://github.com/brunojanvier77/ContentaSoft/blob/main/contenta-converter/cli.md
+Use the `contenta` CLI (Contenta Photo Converter 9.3.8, Windows; `--max-bytes`, `run`, `check --no-text` and the alpha fields of `info` need 9.2.0+). Default per-user install: `%LOCALAPPDATA%\Programs\ContentaConverter\contenta.exe`, on the user PATH. Check with `contenta --version` (it prints the build id after a `+`). Full reference: https://github.com/brunojanvier77/ContentaSoft/blob/main/contenta-converter/cli.md
 
 **Privacy:** conversion, batch processing, metadata edits, PDF/TIFF splitting, and `check --no-text` (Windows OCR) all run on the user's PC, and the images are not uploaded. License registration (`register` / `register_license`) goes online. The app also sends usage statistics and crash reports to ContentaSoft, never the files themselves; Settings, Privacy turns them off. Opt-in `ai-transform` / `ai_transform` sends the image to Google and requires the user's own `GEMINI_API_KEY`.
 
-**Legacy, archive and GIS formats:** run `contenta formats --json` to confirm the installed build's exact decoder list. Contenta Converter handles legacy/archive and GIS inputs including QuickReport (`.qrp`), iPod/iPhone photo thumbs (`.ithmb`), Kodak Photo CD (`.pcd`), Paint.NET (`.pdn`), MrSID (`.sid`), DjVu (`.djvu`), and Windows metafiles (`.emf`/`.wmf`), alongside camera RAW and modern formats.
+**Legacy, archive and GIS formats:** run `contenta formats --json` to confirm the installed build's exact decoder list. Contenta Photo Converter handles legacy/archive and GIS inputs including QuickReport (`.qrp`), iPod/iPhone photo thumbs (`.ithmb`), Kodak Photo CD (`.pcd`), Paint.NET (`.pdn`), MrSID (`.sid`), DjVu (`.djvu`), and Windows metafiles (`.emf`/`.wmf`), alongside camera RAW and modern formats.
 
 Every command accepts `--json`, `--plain`, `--quiet`, `-v/--verbose` and `--progress`. Input files and folders are positional. Relative and absolute paths both work. Check the exit code after each call.
 
@@ -63,7 +63,7 @@ contenta register <email> <key>
 
 ## Title lettering (covers, posters)
 
-A large title with outline and soft shadow, auto-fitted inside a safe margin (Contenta Converter 9.3+). `--title-text "Air Racer"` (`
+A large title with outline and soft shadow, auto-fitted inside a safe margin (Contenta Photo Converter 9.3+). `--title-text "Air Racer"` (`
 ` breaks the line) with `--title-font` (family or .ttf/.otf; default Impact / Arial Black), `--title-size` (widest line, percent of the picture width, default 60), `--title-position top|center|bottom` (default top), `--title-margin` (percent of the height, default 6), `--title-color`, `--title-outline-color`, `--title-outline-width` (percent of the font size, default 7), `--title-shadow` 0-100 (default 60), `--title-break` (two or more words on two lines). Not `--title`: that is the metadata title. In a job file an output takes `"title": { "text": "Air Racer", "position": "top", "size": 50, "lineBreak": false }` (only `text` is required; it may sit in `defaults`).
 
 ```bash

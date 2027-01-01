@@ -1,6 +1,6 @@
-# Contenta Converter: command-line reference
+# Contenta Photo Converter: command-line reference
 
-`contenta` is the command line of Contenta Converter. It is installed with the desktop app, in `%LOCALAPPDATA%\Programs\ContentaConverter\`, and the installer adds that folder to your user `PATH`.
+`contenta` is the command line of Contenta Photo Converter. It is installed with the desktop app, in `%LOCALAPPDATA%\Programs\ContentaConverter\`, and the installer adds that folder to your user `PATH`.
 
 Generated from `contenta catalog`, version 9.3.8. The same reference is on the website: [www.contenta-converter.com/docs/cli.html](https://www.contenta-converter.com/docs/cli.html).
 

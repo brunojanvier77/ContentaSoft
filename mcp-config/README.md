@@ -4,7 +4,7 @@ Connect the ContentaSoft MCP servers to your AI client. Each product's CLI has a
 
 | Server | Command | Tools | Reference |
 |--------|---------|-------|-----------|
-| Contenta Converter | `contenta serve` | 16 image tools | [Docs](../contenta-converter/mcp-server.md) |
+| Contenta Photo Converter | `contenta serve` | 16 image tools | [Docs](../contenta-converter/mcp-server.md) |
 | VideoRecompress Studio | `videorecompress serve` | 8 video compression tools | [Docs](../videorecompress/mcp-server.md) |
 | AI Video Enhancer Studio | `aivideoenhancer serve` | 9 video enhancement tools | [Docs](../ai-video-enhancer/mcp-server.md) |
 | 3D CAD Converter | `cadconvert serve` | 17 3D tools | [Docs](../cad-converter/mcp-server.md) |
@@ -19,7 +19,7 @@ Connect the ContentaSoft MCP servers to your AI client. Each product's CLI has a
 
 | Product | Default exe |
 |---------|-------------|
-| Contenta Converter | `%LOCALAPPDATA%\Programs\ContentaConverter\contenta.exe` |
+| Contenta Photo Converter | `%LOCALAPPDATA%\Programs\ContentaConverter\contenta.exe` |
 | VideoRecompress Studio | `%LOCALAPPDATA%\Programs\VideoRecompressStudio\videorecompress.exe` |
 | AI Video Enhancer Studio | `%LOCALAPPDATA%\Programs\AIVideoEnhancerStudio\aivideoenhancer.exe` |
 | 3D CAD Converter | `%LOCALAPPDATA%\Programs\CadConverter\cadconvert.exe` |
@@ -51,10 +51,10 @@ The four servers run on one shared host, so they behave the same way in any clie
 - **stdout is JSON-RPC only;** logs go to stderr.
 - **`ping` is answered while a tool runs,** and **`notifications/cancelled` stops a running call** (the call then gets no reply, as the specification says).
 - **Tool calls run one at a time,** in the order they arrive.
-- **Every tool has a title and annotations,** so a client can ask before it runs a tool that writes files or calls the network. Contenta Converter's `ai_transform` sends the image to Google Gemini, and `register_license` checks the license online. The apps also send usage statistics and crash reports, never your files; Settings, Privacy turns those off.
+- **Every tool has a title and annotations,** so a client can ask before it runs a tool that writes files or calls the network. Contenta Photo Converter's `ai_transform` sends the image to Google Gemini, and `register_license` checks the license online. The apps also send usage statistics and crash reports, never your files; Settings, Privacy turns those off.
 - **Tools only:** no resources and no prompts.
 
-Per-tool titles and hints are in each server's reference page ([Contenta Converter](../contenta-converter/mcp-server.md#tool-annotations), [VideoRecompress Studio](../videorecompress/mcp-server.md#tool-annotations), [AI Video Enhancer Studio](../ai-video-enhancer/mcp-server.md#tool-annotations), [3D CAD Converter](../cad-converter/mcp-server.md#tool-annotations)).
+Per-tool titles and hints are in each server's reference page ([Contenta Photo Converter](../contenta-converter/mcp-server.md#tool-annotations), [VideoRecompress Studio](../videorecompress/mcp-server.md#tool-annotations), [AI Video Enhancer Studio](../ai-video-enhancer/mcp-server.md#tool-annotations), [3D CAD Converter](../cad-converter/mcp-server.md#tool-annotations)).
 
 ## Claude Code
 
@@ -97,7 +97,7 @@ Add to `%USERPROFILE%\.codeium\windsurf\mcp_config.json`:
 
 ## Gemini key for ai_transform
 
-Contenta Converter's `ai_transform` tool uses your own Google Gemini API key. Put it in the server's environment:
+Contenta Photo Converter's `ai_transform` tool uses your own Google Gemini API key. Put it in the server's environment:
 
 ```json
 {

@@ -1,4 +1,4 @@
-# Contenta Converter: MCP server
+# Contenta Photo Converter: MCP server
 
 `contenta serve` exposes 16 tools over the [Model Context Protocol](https://modelcontextprotocol.io/), so an AI agent (Claude Code, Claude Desktop, Cursor, Windsurf, Codex and others) can work on files on your PC.
 
@@ -244,7 +244,7 @@ No parameters.
 
 ### list_formats
 
-**List supported formats.** List the image formats Contenta Converter reads (extension, category, decoder) and writes (the CLI's `contenta formats`).
+**List supported formats.** List the image formats Contenta Photo Converter reads (extension, category, decoder) and writes (the CLI's `contenta formats`).
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
@@ -269,7 +269,7 @@ No parameters.
 
 ### register_license
 
-**Register a license key.** Register a purchased Contenta Converter license on this computer: the email address the license was bought with and the license key from the purchase email. The key is checked with the ContentaSoft license server. Once registered, every output is full quality with no trial mark, here, on the command line and in the desktop app. The answer carries the license state after the attempt (the same object as get_license_status).
+**Register a license key.** Register a purchased Contenta Photo Converter license on this computer: the email address the license was bought with and the license key from the purchase email. The key is checked with the ContentaSoft license server. Once registered, every output is full quality with no trial mark, here, on the command line and in the desktop app. The answer carries the license state after the attempt (the same object as get_license_status).
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|

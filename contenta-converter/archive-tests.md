@@ -1,6 +1,6 @@
 # Checking a Windows report archive before conversion
 
-Start with copies of non-sensitive files and an empty output folder. Record the Windows version, Contenta Converter build, trial or licensed mode, and output settings. Check format support in the installed build first. These are suggested checks, not measured results.
+Start with copies of non-sensitive files and an empty output folder. Record the Windows version, Contenta Photo Converter build, trial or licensed mode, and output settings. Check format support in the installed build first. These are suggested checks, not measured results.
 
 ## QuickReport QRP to PDF
 

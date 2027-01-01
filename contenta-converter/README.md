@@ -1,4 +1,4 @@
-# Contenta Converter
+# Contenta Photo Converter
 
 Convert, resize, watermark and tag thousands of photos from the command line on Windows, including camera RAW files. The same install gives you the desktop app, the `contenta` CLI and an MCP server for AI agents.
 

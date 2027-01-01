@@ -1,10 +1,10 @@
 # ContentaSoft
 
-Command-line tools and MCP servers for four Windows desktop apps that process images, video and 3D files on your own PC. Conversion, compression, enhancement and CAD work run on your PC, and your files are not uploaded; the one exception is Contenta Converter's optional `ai-transform`, which sends the image you choose to Google Gemini. The apps go online for license registration, and they send usage statistics and crash reports to ContentaSoft, never your files; Settings, Privacy turns those off.
+Command-line tools and MCP servers for four Windows desktop apps that process images, video and 3D files on your own PC. Conversion, compression, enhancement and CAD work run on your PC, and your files are not uploaded; the one exception is Contenta Photo Converter's optional `ai-transform`, which sends the image you choose to Google Gemini. The apps go online for license registration, and they send usage statistics and crash reports to ContentaSoft, never your files; Settings, Privacy turns those off.
 
 | Product | CLI | MCP tools | What you get |
 |---------|-----|-----------|--------------|
-| [Contenta Converter](https://www.contenta-converter.com) 9.3.8 | [`contenta`](contenta-converter/cli.md) | [16](contenta-converter/mcp-server.md) | Batch image conversion (102 input extensions including 30 camera RAW, legacy/archive and GIS formats such as QRP, ITHMB, PCD, PDN, MrSID, DjVu and EMF/WMF; 28 output), resize, watermark, metadata, effects, batch rename and ZIP, icon sets, multi-page PDF and TIFF to one file per page, PDF albums and merges, photo slideshows |
+| [Contenta Photo Converter](https://www.contenta-converter.com) 9.3.8 | [`contenta`](contenta-converter/cli.md) | [16](contenta-converter/mcp-server.md) | Batch image conversion (102 input extensions including 30 camera RAW, legacy/archive and GIS formats such as QRP, ITHMB, PCD, PDN, MrSID, DjVu and EMF/WMF; 28 output), resize, watermark, metadata, effects, batch rename and ZIP, icon sets, multi-page PDF and TIFF to one file per page, PDF albums and merges, photo slideshows |
 | [VideoRecompress Studio](https://www.contenta-software.com/videorecompress/) 2026.2.44 | [`videorecompress`](videorecompress/cli.md) | [8](videorecompress/mcp-server.md) | Smaller videos with H.265, AV1 or VP9, hardware encoding, 27 presets, batch and watch folders |
 | [AI Video Enhancer Studio](https://www.contenta-software.com/aivideoenhancer/) 2026.7.40 | [`aivideoenhancer`](ai-video-enhancer/cli.md) | [9](ai-video-enhancer/mcp-server.md) | NVIDIA Video Super Resolution upscaling, RIFE AI interpolation to 30/60 fps, stabilization, denoise, VHS/Hi8/MiniDV rescue (`rescue_old_tape`), ProRes/DNxHR `.mov` NLE intermediates, still frames, highlight reels |
 | [3D CAD Converter](https://www.contenta-software.com/3dcadconverter/) 1.2.8 | [`cadconvert`](cad-converter/cli.md) | [17](cad-converter/mcp-server.md) | STEP/IGES/BREP to STL, OBJ, 3MF, glTF/GLB (including one-call `web_ready_glb`), FBX and more; VRML in and out; 19 formats read, 14 written |
@@ -36,7 +36,7 @@ A default install is per-user, in `%LOCALAPPDATA%\Programs\<Product>\`, and the 
 
 | Product | Default folder |
 |---------|----------------|
-| Contenta Converter | `%LOCALAPPDATA%\Programs\ContentaConverter\` |
+| Contenta Photo Converter | `%LOCALAPPDATA%\Programs\ContentaConverter\` |
 | VideoRecompress Studio | `%LOCALAPPDATA%\Programs\VideoRecompressStudio\` |
 | AI Video Enhancer Studio | `%LOCALAPPDATA%\Programs\AIVideoEnhancerStudio\` |
 | 3D CAD Converter | `%LOCALAPPDATA%\Programs\CadConverter\` |
@@ -111,7 +111,7 @@ Every product has a free trial with no account and no credit card, and the CLI a
 
 | Product | Free in the trial | After that | Lifetime license |
 |---------|-------------------|------------|------------------|
-| Contenta Converter | 10 clean outputs per computer, for life; no end date. PDF albums, merged PDFs and slideshows are always marked | Every later output carries a watermark | $129 |
+| Contenta Photo Converter | 10 clean outputs per computer, for life; no end date. PDF albums, merged PDFs and slideshows are always marked | Every later output carries a watermark | $129 |
 | VideoRecompress Studio | 10 files without restrictions, for life; no end date | Watermark and a 10-minute cut | $79 |
 | AI Video Enhancer Studio | 5 full exports at full resolution, for life; no end date. Free clean 10-second clips with `enhance --clip` | Watermark and a 1280x720 cap | $129 |
 | 3D CAD Converter | 10 conversions at full quality (plus a newsletter bonus), no end date | Trial exports: draft-quality meshes for STEP, IGES and BREP, and a note in the file. The command line, watch folders and MCP server together write 3 a day. No watermark | $179 |
@@ -120,7 +120,7 @@ A lifetime license is a one-time payment and removes the trial limits. Each prod
 
 ## Links
 
-- [contenta-converter.com](https://www.contenta-converter.com): Contenta Converter
+- [contenta-converter.com](https://www.contenta-converter.com): Contenta Photo Converter
 - [contenta-software.com/videorecompress](https://www.contenta-software.com/videorecompress/): VideoRecompress Studio
 - [contenta-software.com/aivideoenhancer](https://www.contenta-software.com/aivideoenhancer/): AI Video Enhancer Studio
 - [contenta-software.com/3dcadconverter](https://www.contenta-software.com/3dcadconverter/): 3D CAD Converter
